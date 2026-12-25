@@ -111,11 +111,13 @@ def build_pricing(data):
 
     cards_html = "\n".join(cards)
     note = htmlmod.escape(data.get("note", ""))
+    trial = htmlmod.escape(data.get("trial", ""))
     return f"""        <div class="section_wrapper">
           <h2 class="reveal" data-i18n="pricing.title">Preise</h2>
           <div class="preise-grid reveal-group">
 {cards_html}
           </div>
+          <p class="preise-note preise-note--trial" data-i18n="pricing.trial">{trial}</p>
           <p class="preise-note" data-i18n="pricing.note">{note}</p>
           <div class="preise-cta">
             <button class="preise-cta__btn" data-open-modal="member" data-i18n="pricing.cta">Jetzt anmelden →</button>

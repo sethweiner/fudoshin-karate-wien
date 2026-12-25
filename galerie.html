@@ -2790,6 +2790,7 @@
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="Open Spreadsheet" value="https://docs.google.com/spreadsheets/d/1jK0U-7jsn28zrsrx-rRlyb3lNGp9U2o-CNIlfm0dHtg/edit#gid=701910726">
           <p style="display:none"><input name="_honey"></p>
+          <p class="form-paper"><span data-i18n="camp.form.paper">Lieber auf Papier?</span> <button type="button" data-i18n="camp.form.paper.link">Formular als PDF</button></p>
           <div class="form-grid">
             <p class="form-divider" data-i18n="member.form.div1">Persönliche Daten</p>
             <div class="form-field">
@@ -2815,6 +2816,10 @@
             <div class="form-field">
               <label for="m-adresse" data-i18n="member.form.address.label">Adresse</label>
               <input type="text" id="m-adresse" autocomplete="street-address" name="adresse" placeholder="Straße, PLZ, Ort" data-i18n-placeholder="member.form.address.ph">
+            </div>
+            <div class="form-field form-grid--full" id="memberParent" hidden>
+              <label for="m-eltern" data-i18n="member.form.parent.label">Erziehungsberechtigte Person *</label>
+              <input type="text" id="m-eltern" autocomplete="off" name="eltern-name" placeholder="Vor- und Nachname" data-i18n-placeholder="camp.form.parentname.ph">
             </div>
             <p class="form-divider" data-i18n="member.form.div2">Training</p>
             <div class="form-field form-grid--full form-field--check">
@@ -2851,8 +2856,30 @@
               </div>
             </div>
             <div class="form-field form-grid--full">
+              <label for="m-gesundheit" data-i18n="member.form.health.label">Gesundheitliche Hinweise</label>
+              <textarea id="m-gesundheit" name="gesundheit" maxlength="250" data-mail-only></textarea>
+            </div>
+            <div class="form-field form-grid--full form-field--check" id="memberHealthOk" hidden>
+              <div class="check-group">
+                <label class="check-item" data-i18n-after="camp.form.healthok"><input type="checkbox" name="einwilligung-gesundheitsdaten" value="ja" data-mail-only> Ich willige ausdrücklich ein, dass die angegebenen Gesundheitsdaten zur sicheren Betreuung und für Notfälle verarbeitet und dem zuständigen Betreuungsteam zugänglich gemacht werden. Die Einwilligung ist jederzeit für die Zukunft widerrufbar.</label>
+              </div>
+            </div>
+            <div class="form-field form-grid--full">
               <label for="m-nachricht" data-i18n="member.form.notes.label">Anmerkungen</label>
-              <textarea id="m-nachricht" name="anmerkungen" placeholder="Gesundheitliche Hinweise, Fragen, etc." data-i18n-placeholder="member.form.notes.ph"></textarea>
+              <textarea id="m-nachricht" name="anmerkungen" placeholder="Fragen oder Hinweise" data-i18n-placeholder="member.form.notes.ph"></textarea>
+            </div>
+            <p class="form-divider" data-i18n="camp.form.photo.title">Fotoerlaubnis (freiwillig)</p>
+            <div class="form-field form-grid--full form-field--check">
+              <div class="check-group">
+                <label class="check-item" data-i18n-after="member.form.photo.doc"><input type="checkbox" name="foto-dokumentation" value="ja"> Fotoaufnahmen zur Dokumentation des Trainings</label>
+                <label class="check-item" data-i18n-after="camp.form.photo.web"><input type="checkbox" name="foto-website" value="ja"> Veröffentlichung auf www.fudoshin.at</label>
+                <label class="check-item" data-i18n-after="camp.form.photo.social"><input type="checkbox" name="foto-social-media" value="ja"> Veröffentlichung auf öffentlichen Vereins-Social-Media-Kanälen</label>
+              </div>
+              <p class="type-small" data-i18n="camp.form.photo.note">Die Fotoeinwilligungen sind freiwillig und unabhängig von der Teilnahme. Sie können jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen werden. Bei fehlender Auswahl gilt keine Einwilligung. Veröffentlichte Bilder können von Dritten weiterverbreitet werden.</p>
+            </div>
+            <p class="form-divider" data-i18n="member.form.privacy.title">Datenschutz</p>
+            <div class="form-grid--full camp-legal">
+              <p class="type-small" data-i18n="member.form.privacy">Verantwortlich: SPORTUNION Fudoshin Karate Do Club Wien, office@fudoshin.at. Anmeldedaten dienen der Organisation und Durchführung des Trainings; Gesundheitsdaten ausschließlich der sicheren Betreuung. Daten werden nur so lange aufbewahrt, wie es für den jeweiligen Zweck oder gesetzliche Pflichten erforderlich ist. Betroffene haben insbesondere Rechte auf Auskunft, Berichtigung, Löschung und Beschwerde bei der Datenschutzbehörde.</p>
             </div>
           </div>
           <button type="submit" class="form-submit form-submit--accent" data-i18n="member.form.submit">Anmeldung absenden →</button>
@@ -2920,8 +2947,9 @@
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="Open Spreadsheet" value="https://docs.google.com/spreadsheets/d/1jK0U-7jsn28zrsrx-rRlyb3lNGp9U2o-CNIlfm0dHtg/edit">
           <p style="display:none"><input name="_honey"></p>
+          <p class="form-paper"><span data-i18n="camp.form.paper">Lieber auf Papier?</span> <button type="button" data-i18n="camp.form.paper.link">Formular als PDF</button></p>
           <div class="form-grid">
-            <p class="form-divider" data-i18n="camp.form.div1">Teilnehmer</p>
+            <p class="form-divider" data-i18n="camp.form.div1">Daten des Kindes</p>
             <div class="form-field">
               <label for="sc-vorname" data-i18n="camp.form.firstname.label">Vorname des Kindes *</label>
               <input type="text" id="sc-vorname" autocomplete="off" name="vorname" placeholder="Vorname" data-i18n-placeholder="camp.form.firstname.ph" required="">
@@ -2934,6 +2962,32 @@
               <label for="sc-geburt" data-i18n="camp.form.dob.label">Geburtsdatum *</label>
               <input type="date" id="sc-geburt" autocomplete="off" name="geburtsdatum" required="">
             </div>
+            <div class="form-field form-grid--full">
+              <label for="sc-adresse" data-i18n="camp.form.address.label">Wohnadresse *</label>
+              <input type="text" id="sc-adresse" autocomplete="street-address" name="wohnadresse" placeholder="Straße, PLZ, Ort" data-i18n-placeholder="camp.form.address.ph" required="">
+            </div>
+            <p class="form-divider" data-i18n="camp.form.parent">Erziehungsberechtigte Person</p>
+            <div class="form-field">
+              <label for="sc-eltern" data-i18n="camp.form.parentname.label">Vor- und Nachname *</label>
+              <input type="text" id="sc-eltern" autocomplete="name" name="eltern-name" placeholder="Vor- und Nachname" data-i18n-placeholder="camp.form.parentname.ph" required="">
+            </div>
+            <div class="form-field">
+              <label for="sc-phone" data-i18n="camp.form.phone.label">Telefon / Mobil *</label>
+              <input type="tel" id="sc-phone" autocomplete="tel" name="telefon" placeholder="+43 ..." data-i18n-placeholder="camp.form.phone.ph" required="">
+            </div>
+            <div class="form-field">
+              <label for="sc-email" data-i18n="camp.form.email.label">E-Mail *</label>
+              <input type="email" id="sc-email" autocomplete="email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="camp.form.email.ph" required="">
+            </div>
+            <div class="form-field form-grid--full">
+              <label for="sc-notfall" data-i18n="camp.form.emergency.label">Notfallkontakt *</label>
+              <input type="text" id="sc-notfall" autocomplete="off" name="notfallkontakt" placeholder="Name und Telefon" data-i18n-placeholder="camp.form.emergency.ph" required="">
+            </div>
+            <div class="form-field form-grid--full">
+              <label for="sc-adresse2" data-i18n="camp.form.address2.label">Adresse (falls abweichend)</label>
+              <input type="text" id="sc-adresse2" autocomplete="off" name="eltern-adresse" placeholder="Straße, PLZ, Ort" data-i18n-placeholder="camp.form.address2.ph">
+            </div>
+            <p class="form-divider" data-i18n="camp.form.div2">Verpflegung und Gesundheit</p>
             <div class="form-field">
               <label for="sc-ernaehrung" data-i18n="camp.form.food.label">Ernährung</label>
               <select id="sc-ernaehrung" data-i18n-options="camp.form.food" name="ernaehrung">
@@ -2944,17 +2998,35 @@
                 <option value="Sonstiges">Sonstiges</option>
               </select>
             </div>
-            <div class="form-field">
-              <label for="sc-email" data-i18n="camp.form.email.label">E-Mail (Eltern) *</label>
-              <input type="email" id="sc-email" autocomplete="email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="camp.form.email.ph" required="">
+            <div class="form-field" hidden>
+              <label for="sc-sonstiges" data-i18n="camp.form.foodother.label">Sonstiges *</label>
+              <input type="text" id="sc-sonstiges" autocomplete="off" name="ernaehrung-sonstiges" maxlength="60">
             </div>
             <div class="form-field">
-              <label for="sc-phone" data-i18n="camp.form.phone.label">Telefon (Eltern) *</label>
-              <input type="tel" id="sc-phone" autocomplete="tel" name="telefon" placeholder="+43 ..." data-i18n-placeholder="camp.form.phone.ph" required="">
+              <label for="sc-allergien" data-i18n="camp.form.allergy.label">Allergien / Unverträglichkeiten *</label>
+              <select id="sc-allergien" data-i18n-options="camp.form.allergy" name="allergien" required="" data-mail-only>
+                <option value="" disabled="" selected="">Bitte wählen</option>
+                <option value="Nein">Nein</option>
+                <option value="Ja">Ja</option>
+              </select>
+            </div>
+            <div class="form-field" hidden>
+              <label for="sc-welche" data-i18n="camp.form.allergywhich.label">Welche? *</label>
+              <input type="text" id="sc-welche" autocomplete="off" name="allergien-welche" data-mail-only maxlength="110">
             </div>
             <div class="form-field form-grid--full">
-              <label for="sc-nachricht" data-i18n="camp.form.notes.label">Anmerkungen</label>
-              <textarea id="sc-nachricht" name="anmerkungen" placeholder="Sonstige Ernährung, Allergien, gesundheitliche Hinweise, Fragen, etc." data-i18n-placeholder="camp.form.notes.ph"></textarea>
+              <label for="sc-gesundheit" data-i18n="camp.form.health.label">Erkrankungen, Medikamente oder besondere Bedürfnisse (soweit betreuungsrelevant)</label>
+              <textarea id="sc-gesundheit" name="gesundheit" maxlength="250" data-mail-only></textarea>
+            </div>
+            <div class="form-field form-grid--full form-field--check" id="campHealthOk" hidden>
+              <div class="check-group">
+                <label class="check-item" data-i18n-after="camp.form.healthok"><input type="checkbox" name="einwilligung-gesundheitsdaten" value="ja" data-mail-only> Ich willige ausdrücklich ein, dass die angegebenen Gesundheitsdaten zur sicheren Betreuung und für Notfälle verarbeitet und dem zuständigen Betreuungsteam zugänglich gemacht werden. Die Einwilligung ist jederzeit für die Zukunft widerrufbar.</label>
+              </div>
+            </div>
+            <p class="form-divider" data-i18n="camp.form.pickup.title">Abholung</p>
+            <div class="form-field form-grid--full">
+              <label for="sc-abholung" data-i18n="camp.form.pickup.label">Abholberechtigte Person(en)</label>
+              <input type="text" id="sc-abholung" autocomplete="off" name="abholberechtigt" placeholder="Name(n)" data-i18n-placeholder="camp.form.pickup.ph">
             </div>
             <p class="form-divider" data-i18n="camp.form.photo.title">Fotoerlaubnis (freiwillig)</p>
             <div class="form-field form-grid--full form-field--check">
@@ -2965,13 +3037,24 @@
               </div>
               <p class="type-small" data-i18n="camp.form.photo.note">Die Fotoeinwilligungen sind freiwillig und unabhängig von der Teilnahme. Sie können jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen werden. Bei fehlender Auswahl gilt keine Einwilligung. Veröffentlichte Bilder können von Dritten weiterverbreitet werden.</p>
             </div>
+            <p class="form-divider" data-i18n="camp.form.emergency.title">Notfälle und Datenschutz</p>
+            <div class="form-grid--full camp-legal">
+              <p class="type-small" data-i18n="camp.form.emergency.text">Im Notfall darf das Betreuungsteam Erste Hilfe leisten, Rettungskräfte verständigen und notwendige Informationen an diese weitergeben. Die Erziehungsberechtigten werden möglichst umgehend informiert.</p>
+              <p class="type-small" data-i18n="camp.form.privacy">Verantwortlich: SPORTUNION Fudoshin Karate Do Club Wien, office@fudoshin.at. Anmeldedaten dienen der Organisation und Durchführung des Camps; Gesundheitsdaten ausschließlich der sicheren Betreuung. Daten werden nur so lange aufbewahrt, wie es für den jeweiligen Zweck oder gesetzliche Pflichten erforderlich ist. Betroffene haben insbesondere Rechte auf Auskunft, Berichtigung, Löschung und Beschwerde bei der Datenschutzbehörde.</p>
+            </div>
+            <div class="form-field form-grid--full">
+              <label for="sc-nachricht" data-i18n="camp.form.notes.label">Anmerkungen</label>
+              <textarea id="sc-nachricht" name="anmerkungen" placeholder="Fragen oder Hinweise" data-i18n-placeholder="camp.form.notes.ph"></textarea>
+            </div>
             <div class="camp-secondary__row camp-pay form-grid--full">
             <span class="camp-secondary__label" data-i18n="camp.table.payment.label">Zahlung</span>
-            <span class="camp-secondary__value" data-i18n-html="camp.table.payment.value">Überweisung auf IBAN AT81 2011 1843 2757 9400<br>(Erste Sparkasse, Fudoshin Karate-Do Club Wien)</span>
+            <span class="camp-secondary__value" data-i18n="camp.table.payment.value">Wir bestätigen den Platz per E-Mail und schicken Ihnen die Zahlungsdaten. Bitte erst danach überweisen.</span>
           </div>
             <div class="form-field form-grid--full form-field--check">
               <div class="check-group">
-                <label class="check-item" data-i18n-after="camp.form.terms"><input type="checkbox" name="bedingungen" value="ja" required=""> Ich bestätige die Anmeldung und überweise die Teilnahmegebühr von 325 € auf das angegebene Konto.</label>
+                <label class="check-item" data-i18n-after="camp.form.join"><input type="checkbox" name="teilnahme" value="ja" required=""> Ich melde mein Kind zum Camp an und bin mit der Teilnahme an altersgerechtem Karatetraining, Selbstverteidigung, Fallschule, Bewegungsspielen, kreativen Angeboten und betreuten Ausflügen (Indoor-/Outdoor-Spielplätze, Kino, Museum) einverstanden.</label>
+                <label class="check-item" data-i18n-after="camp.form.terms"><input type="checkbox" name="bedingungen" value="ja" required=""> Den Komplettpreis von 325 € bezahle ich, sobald der Platz bestätigt ist.</label>
+                <label class="check-item" data-i18n-after="camp.form.correct"><input type="checkbox" name="richtigkeit" value="ja" required=""> Ich bestätige die Richtigkeit meiner Angaben und meine Berechtigung zur Anmeldung.</label>
               </div>
             </div>
           </div>
@@ -3490,11 +3573,21 @@
         // Collect form data as object for Google Sheets
         var fd = new FormData(form);
         var obj = { _formName: form.getAttribute('name') || 'kontakt' };
-        fd.forEach(function(v, k) { if (k.charAt(0) !== '_' && k !== 'Open Spreadsheet') obj[k] = v; });
+        // Health data goes by email only, never into the spreadsheet (data-mail-only)
+        fd.forEach(function(v, k) { if (k.charAt(0) !== '_' && k !== 'Open Spreadsheet' && !form.querySelector('[data-mail-only][name="' + k + '"]')) obj[k] = v; });
         // The email first; the spreadsheet row only once the email went through, so a retry never adds a child twice
-        var emailReq = fetch(form.action, {
-          method: 'POST', body: fd, headers: { 'Accept': 'application/json' }
-        }).then(function(r) { return r.json(); });
+        var send = function() {
+          return fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).then(function(r) { return r.json(); });
+        };
+        // Camp and membership bring their filled-in PDF along (form.attachment, js/design.js). If the mail service refuses it, the registration goes without
+        var emailReq = (form.attachment ? form.attachment() : Promise.resolve(null)).then(function(file) {
+          if (!file) return send();
+          fd.append('attachment', file, file.name);
+          return send().catch(function() { return {}; }).then(function(data) {
+            if (String(data.success) === 'true') return data;
+            fd.delete('attachment'); return send();
+          });
+        });
         emailReq.then(function(data) {
           if (String(data.success) === 'true') {
             fetch(SHEETS_URL, {

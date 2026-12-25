@@ -270,6 +270,37 @@
   // The map can lie on top of the camp window: Escape closes only the map
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('mapModal').classList.contains('is-open')) { e.stopImmediatePropagation(); document.getElementById('mapModalClose').click(); } }, true);
   document.getElementById('lightboxCounter').setAttribute('aria-live', 'polite');
+  // ── Registrations as a PDF (js/form-pdf.js), for camp and membership: empty for paper, or filled in: it goes to the club with the email, and the sender can save it.
+  // Made on this device, kept only until the window closes. host: gets .is-sent once the registration has arrived; pane: what scrolls ──
+  const withPdf = (form, kind, host, pane) => {
+    const make = async d => (await import('./form-pdf.js'))[kind](d);
+    const keep = file => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+    let filled = null, ready = null;
+    form.attachment = () => { filled = Object.fromEntries(new FormData(form)); ready = make(filled).catch(() => null); return Promise.race([ready, new Promise(ok => setTimeout(ok, 10000, null))]); };   // never holds up the registration
+    const box = document.createElement('div'); box.className = 'form-filled'; box.innerHTML = `<p><span data-i18n="camp.form.pdf.text"></span> <span data-i18n="${kind}.form.back"></span></p><button type="button" class="form-submit goes" data-i18n="camp.form.pdf"></button><p class="form-msg form-msg--err" role="alert" data-i18n="camp.form.pdf.error" hidden></p>`;
+    const [, save, sorry] = box.children, empty = form.querySelector('.form-paper button');
+    save.addEventListener('click', async () => {
+      save.disabled = true; sorry.hidden = true;
+      try { keep(await ready || await make(filled)); } catch { sorry.hidden = false; }
+      save.disabled = false;
+    });
+    empty.addEventListener('click', async () => { empty.disabled = true; try { keep(await make()); } catch {} empty.disabled = false; });
+    new MutationObserver(() => {
+      if (!form.querySelector('.form-msg--ok') || host.classList.contains('is-sent')) return;
+      host.classList.add('is-sent'); pane.scrollTop = 0; box.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = translations[document.documentElement.lang || 'de'][e.dataset.i18n]; }); host.append(box);
+    }).observe(form, { childList: true });
+    return { clear() { host.classList.remove('is-sent'); form.querySelector('.form-msg')?.remove(); box.remove(); filled = ready = null; } };
+  };
+  {
+    const win = document.getElementById('memberModal'), host = win.querySelector('.member-modal__body'), form = win.querySelector('form'), copy = withPdf(form, 'member', host, win.querySelector('.member-modal__panel'));
+    // Under 18: a parent's name is needed
+    const consent = document.getElementById('memberHealthOk'), parent = document.getElementById('memberParent'), name = parent.querySelector('input');
+    const ask = () => { const b = form.elements.geburtsdatum.valueAsDate, t = new Date(), young = !!b && b.getUTCFullYear() > 1900 && b < t && new Date(b.getUTCFullYear() + 18, b.getUTCMonth(), b.getUTCDate()) > t; parent.hidden = !young; name.required = young;
+      const ill = !!form.elements.gesundheit.value.trim(), ok = form.elements['einwilligung-gesundheitsdaten']; consent.hidden = !ill; ok.required = ill; if (!ill) ok.checked = false; };   // health data needs its own consent
+    form.addEventListener('input', ask); form.addEventListener('change', ask); form.addEventListener('reset', () => setTimeout(ask));
+    form.addEventListener('submit', () => { if (parent.hidden) name.value = ''; }, true);
+    new MutationObserver(() => { if (!win.classList.contains('is-open') && host.classList.contains('is-sent')) copy.clear(); }).observe(win, { attributeFilter: ['class'] });
+  }
   // ── The camp window has two steps: what it is, then the form. Typed data stays until the page is reloaded; nothing is stored ──
   {
     const win = document.getElementById('campModal'), pane = win.querySelector('.camp-modal__panel'), info = document.getElementById('campInfo'), step = document.getElementById('campForm'),
@@ -290,12 +321,19 @@
     new MutationObserver(() => {
       if (isOpen() === was) return; was = isOpen();
       if (was) { if (!step.hidden) mark(); return; }
-      if (step.classList.contains('is-sent')) { step.classList.remove('is-sent'); form.querySelector('.form-msg')?.remove(); step.hidden = true; }
+      if (step.classList.contains('is-sent')) { copy.clear(); step.hidden = true; }
       else if (!typed()) step.hidden = true;
       info.hidden = !step.hidden; if (!info.hidden) { at = 0; pane.scrollTop = 0; }
       if (history.state?.camp) history.back();
     }).observe(win, { attributeFilter: ['class'] });
-    new MutationObserver(() => { if (form.querySelector('.form-msg--ok')) { step.classList.add('is-sent'); pane.scrollTop = 0; } }).observe(form, { childList: true });
+    // Fields that only some parents need appear when they do; health data needs its own consent
+    const el = form.elements, need = (box, on) => { const f = box.querySelector('input'); box.hidden = !on; f.required = on; if (!on) f.type === 'checkbox' ? f.checked = false : f.value = ''; };
+    const ask = () => {
+      need(el['ernaehrung-sonstiges'].closest('.form-field'), el.ernaehrung.value === 'Sonstiges'); need(el['allergien-welche'].closest('.form-field'), el.allergien.value === 'Ja');
+      need(document.getElementById('campHealthOk'), el.allergien.value === 'Ja' || !!el.gesundheit.value.trim());
+    };
+    form.addEventListener('input', ask); form.addEventListener('change', ask); form.addEventListener('reset', () => setTimeout(ask)); ask();
+    const copy = withPdf(form, 'camp', step, pane);
   }
 
   // The camp poster opens large, front and back
