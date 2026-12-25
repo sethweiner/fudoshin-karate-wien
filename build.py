@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
 Build script: reads YAML data from content/ and injects it into index_template.html
-to produce index.html. Runs on Netlify deploy or locally.
+to produce index.html and galerie.html. Runs on Netlify deploy or locally.
+The design layer is css/design.css and js/design.js: edit those directly.
 """
-import re, yaml, html as htmlmod
+import json, re, yaml, html as htmlmod
+import design_check
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -58,8 +60,8 @@ def build_schedule(data):
     for i, d in enumerate(data["days"], 1):
         slots_html = "\n".join(
             f'                <div class="schedule-slot">'
-            f'<span class="schedule-slot__time" data-i18n="schedule.d{i}.s{j}.time">{htmlmod.escape(s["time"])}</span>'
             f'<span class="schedule-slot__group" data-i18n="schedule.d{i}.s{j}.group">{htmlmod.escape(s["group"])}</span>'
+            f'<span class="schedule-slot__time" data-i18n="schedule.d{i}.s{j}.time">{htmlmod.escape(s["time"])}</span>'
             f'</div>'
             for j, s in enumerate(d["slots"], 1)
         )
@@ -141,7 +143,7 @@ def build_activities(data):
         figure_html = (
             f"""<div class="aktivitaet-card__img-wrap">
                 <img src="{item["image_thumb"]}" data-full="{item["image_full"]}" alt="{htmlmod.escape(item["alt"])}">
-                <a href="#sommercamp" class="aktivitaet-card__badge" data-i18n="sticker.cta">Anmelden →</a>
+                <a href="#sommercamp" class="aktivitaet-card__badge" data-i18n="camp.more">Mehr Infos →</a>
               </div>"""
             if is_camp
             else f"""<figure><img src="{item["image_thumb"]}" data-full="{item["image_full"]}" alt="{htmlmod.escape(item["alt"])}"></figure>"""
@@ -164,13 +166,13 @@ def build_activities(data):
 def build_sticker(data):
     if not data.get("visible", True):
         return ""
-    return f"""  <div class="sticker" id="the-sticker" data-shape="sharp" data-align="left" data-tooltip="{htmlmod.escape(data["tab_text"])}">
-    <button class="sticker__close" id="sticker-close" aria-label="Schließen">✕</button>
+    return f"""  <div class="sticker is-pill is-titled" id="the-sticker" data-shape="sharp" data-align="left" data-tooltip="{htmlmod.escape(data["tab_text"])}">
     <div class="sticker__body">
+      <button class="sticker__close" id="sticker-close" aria-label="Schließen" data-i18n-aria="modal.close.aria">✕</button>
       <span class="sticker__label" data-i18n="sticker.label">{htmlmod.escape(data["label"])}</span>
       <div class="sticker__headline" data-i18n-html="sticker.headline">{data["headline"]}</div>
       <div class="sticker__detail" data-i18n-html="sticker.detail">{data["detail"]}</div>
-      <a href="{data["cta_link"]}" class="sticker__cta" id="sticker-cta" data-i18n="sticker.cta">{htmlmod.escape(data["cta_text"])}</a>
+      <a href="{data["cta_link"]}" class="sticker__cta" id="sticker-cta" data-i18n="camp.more">{htmlmod.escape(data["cta_text"])}</a>
     </div>
     <button class="sticker__tab" id="sticker-tab">
       <span class="sticker__tab-text" data-i18n="sticker.tab">{htmlmod.escape(data["tab_text"])}</span>
@@ -179,8 +181,62 @@ def build_sticker(data):
   </div>"""
 
 
+# ── 20 RULES ───────────────────────────────────────────────────
+def add_moves(src):
+    """Each rule gets its figure from content/moves.json (traced from the club's own photos)."""
+    moves = json.loads((CONTENT / "moves.json").read_text(encoding="utf-8"))
+    def tile(m):
+        return (f'<div role="button" tabindex="0" class="rules-grid__item"><svg class="move" viewBox="0 0 120 106" aria-hidden="true">'
+                f'<path fill-rule="evenodd" d="{moves[str(int(m[1]))]}"/></svg><span class="rules-grid__num">{m[1]}</span>')
+    src, count = re.subn(r'<div class="rules-grid__item"><span class="rules-grid__num">(\d+)</span>', tile, src)
+    if count != len(moves):
+        raise SystemExit(f"✗ {count} rules, but {len(moves)} figures in content/moves.json")
+    return src
+
+
+# ── GALLERY PAGE ───────────────────────────────────────────────
+def build_gallery_page(src, data):
+    """The home page's frame (bar, menu, windows, footer, camp sign, photo viewer) around the gallery's photos."""
+    esc = htmlmod.escape
+    body = '\n      <div class="hero hero--page"><h1 data-i18n="gallery.title">Galerie</h1></div>\n'
+    for n, group in enumerate(data["groups"], 1):
+        photos = "".join(f'            <div class="wrapper_image"><img src="{p["src"]}" data-full="{p["src"]}" alt="{esc(p["alt"])}" loading="lazy"></div>\n' for p in group["photos"])
+        body += f"""
+      <section class="section" id="galerie-{n}">
+        <div class="section_wrapper">
+          <h2 class="reveal" data-i18n="gallery.g{n}">{esc(group["title"])}</h2>
+          <div class="photo-grid photo-grid--all reveal-group">
+{photos}          </div>
+        </div>
+      </section>
+"""
+    def swap(text, old, new):
+        if text.count(old) != 1:
+            raise SystemExit(f"✗ Gallery page: expected exactly one {old!r} in index_template.html")
+        return text.replace(old, new)
+    open_tag = '<div class="container_content">'
+    i = src.index(open_tag) + len(open_tag)
+    j = src.index('<footer class="footer')
+    out = src[:i] + body + "\n    </div>\n  </div>\n\n  " + src[j:]
+    out = re.sub(r'href="#(training|preise|ueber|team|aktivitaeten|regeln)"', r'href="index.html#\1"', out)
+    out = swap(out, '<a href="#" class="nav__logo">', '<a href="index.html" class="nav__logo">')
+    out = out.replace('<a href="galerie.html" ', '<a href="galerie.html" aria-current="page" ')
+    title, desc = esc(data["title"]), esc(data["description"])
+    for pattern, tag in [
+        (r"<title>.*?</title>", f"<title>{title}</title>"),
+        (r'<meta name="description"[^>]*>', f'<meta name="description" content="{desc}">'),
+        (r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{title}">'),
+        (r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{desc}">'),
+        (r'<meta property="og:url"[^>]*>', f'<meta property="og:url" content="{esc(data["url"])}">'),
+    ]:
+        out = re.sub(pattern, lambda m: tag, out, count=1, flags=re.S)
+    # Twenty large pictures: each loads when it is needed
+    return swap(out, "var preloaded = false;", "var preloaded = true;")
+
+
 # ── MAIN ───────────────────────────────────────────────────────
 def main():
+    design_check.check()
     src = TEMPLATE.read_text(encoding="utf-8")
 
     gallery = load("gallery.yml")
@@ -204,24 +260,11 @@ def main():
         sticker_html + "\n",
     )
 
-    OUTPUT.write_text(src, encoding="utf-8")
-    print(f"✓ Built {OUTPUT.name} ({len(src):,} bytes)")
+    src = add_moves(src)
 
-    # ── SHARED CSS — extract for gallery page ──
-    tmpl_src = TEMPLATE.read_text(encoding="utf-8")
-    style_start = tmpl_src.index("<style>") + len("<style>")
-    style_end = tmpl_src.index("</style>")
-    shared_css = tmpl_src[style_start:style_end]
-    css_file = ROOT / "styles.css"
-    css_file.write_text(shared_css, encoding="utf-8")
-
-    # ── GALLERY PAGE — copy template (uses <link> to styles.css) ──
-    galerie_tmpl = ROOT / "galerie_template.html"
-    galerie_out = ROOT / "galerie.html"
-    if galerie_tmpl.exists():
-        galerie_src = galerie_tmpl.read_text(encoding="utf-8")
-        galerie_out.write_text(galerie_src, encoding="utf-8")
-        print(f"✓ Built {galerie_out.name} ({len(galerie_src):,} bytes)")
+    for output, page in [(OUTPUT, src), (ROOT / "galerie.html", build_gallery_page(src, load("gallery_page.yml")))]:
+        output.write_text(page, encoding="utf-8")
+        print(f"✓ Built {output.name} ({len(page):,} bytes)")
 
 
 if __name__ == "__main__":

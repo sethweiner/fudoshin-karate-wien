@@ -48,8 +48,6 @@
       --font-display:  'Bebas Neue', sans-serif;
       --font-body:     Arial, sans-serif;
       --nav-h:         4rem;
-      --pad:           6rem;
-      --gap:           2rem;
       --radius-sm:     2px;
       --radius-md:     3px;
       --radius-lg:     12px;
@@ -59,6 +57,55 @@
       --t-theme:       background-color 400ms var(--ease-out),
                        color 400ms var(--ease-out),
                        border-color 400ms var(--ease-out);
+    }
+
+    /* ═══════════════════════════════════════════
+       TYPE + SPACING — the only place sizes are set
+       Components use:  font: var(--type-…); letter-spacing: var(--track-…);
+                        margin / padding / gap: var(--space-…);
+       New HTML can use the classes type-title … type-label.
+       design_check.py stops the build when a component brings its own number.
+    ═══════════════════════════════════════════ */
+    :root {
+      --size-title:       clamp(3rem, 8vw, 5rem);
+      --size-heading:     clamp(2rem, 4vw, 3rem);
+      --size-subheading:  1.625rem;
+      --size-name:        1.125rem;
+      --size-text:        1.125rem;
+      --size-small:       0.875rem;
+      --size-label:       0.75rem;
+
+      --type-title:       400 var(--size-title)/1 var(--font-display);
+      --type-heading:     400 var(--size-heading)/1 var(--font-display);
+      --type-subheading:  400 var(--size-subheading)/1.2 var(--font-display);
+      --type-name:        400 var(--size-name)/1.2 var(--font-display);
+      --type-text:        400 var(--size-text)/1.5 var(--font-body);
+      --type-small:       400 var(--size-small)/1.5 var(--font-body);
+      --type-label:       700 var(--size-label)/1.3 var(--font-body);
+
+      --track-title:      0;
+      --track-heading:    0;
+      --track-subheading: 0.01em;
+      --track-name:       0.04em;
+      --track-text:       0.01em;
+      --track-small:      0.01em;
+      --track-label:      0.1em;
+
+      --icon-s: 1rem;  --icon-m: 1.5rem;  --icon-l: 2.5rem;   /* glyphs: close, arrows, pins */
+
+      --space-1: 0.25rem;  /*  4 */
+      --space-2: 0.5rem;   /*  8 */
+      --space-3: 0.75rem;  /* 12 */
+      --space-4: 1rem;     /* 16 */
+      --space-5: 1.5rem;   /* 24 */
+      --space-6: 2rem;     /* 32 */
+      --space-7: 3rem;     /* 48 */
+      --space-8: 4rem;     /* 64 */
+      --space-9: 6rem;     /* 96 */
+
+      --pad:     var(--space-9);   /* section inset */
+      --gap:     var(--space-6);   /* between columns and cards */
+      --modal-x: clamp(var(--space-5), 3vw, var(--space-7));   /* side margin inside every form window */
     }
 
     /* ═══════════════════════════════════════════
@@ -129,9 +176,7 @@
     body {
       background: var(--color-bg);
       color: var(--color-text);
-      font-family: var(--font-body);
-      font-size: 18px;
-      line-height: 1.3;
+      font: var(--type-text); letter-spacing: var(--track-text);
       transition: var(--t-theme);
       overflow-x: hidden;
       opacity: 0;
@@ -145,28 +190,32 @@
     a    { color: inherit; text-decoration: none; }
 
     h1 {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 8vw, 5rem);
-      line-height: 1;
-      font-weight: 400;
+      font: var(--type-title); letter-spacing: var(--track-title);
       text-transform: uppercase;
     }
     h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1; font-weight: 400;
+      font: var(--type-heading); letter-spacing: var(--track-heading);
       text-transform: uppercase;
     }
-    h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: 0.03rem; }
-    p  { font-size: 1.1rem; line-height: 1.5; letter-spacing: 0.02rem; margin-bottom: 0.5rem; padding-top: 0.5rem; }
+    h3 { font: var(--type-subheading); letter-spacing: var(--track-subheading);}
+    p  { font: var(--type-text); letter-spacing: var(--track-text); margin-bottom: var(--space-2); padding-top: var(--space-2); }
     strong { color: var(--color-accent); }
+
+    /* The seven text styles as classes, for new HTML */
+    .type-title { font: var(--type-title); letter-spacing: var(--track-title); text-transform: uppercase; }
+    .type-heading { font: var(--type-heading); letter-spacing: var(--track-heading); text-transform: uppercase; }
+    .type-subheading { font: var(--type-subheading); letter-spacing: var(--track-subheading); }
+    .type-name { font: var(--type-name); letter-spacing: var(--track-name); }
+    .type-text { font: var(--type-text); letter-spacing: var(--track-text); }
+    .type-small { font: var(--type-small); letter-spacing: var(--track-small); }
+    .type-label { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; }
 
     /* ═══════════════════════════════════════════
        NAV
     ═══════════════════════════════════════════ */
     .nav {
       position: fixed;
-      top: 0; left: 1rem; right: 1rem;
+      top: 0; left: var(--space-4); right: var(--space-4);
       height: var(--nav-h);
       z-index: 1000;
       background: var(--color-bg);
@@ -178,9 +227,8 @@
 
     .nav__logo {
       display: flex; align-items: center;
-      padding: 0 1.5rem;
-      font-family: var(--font-display);
-      font-size: 1.1rem; letter-spacing: 0.08em;
+      padding: 0 var(--space-5);
+      font: var(--type-name); letter-spacing: var(--track-name);
       text-transform: uppercase; white-space: nowrap;
       flex-shrink: 0;
       border-right: 1px solid var(--color-border);
@@ -190,10 +238,8 @@
     /* Scrollspy label — brand red, beside logo, gradient reveal */
     .nav__spy {
       display: flex; align-items: center;
-      padding: 0 1.2rem;
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
+      padding: 0 var(--space-4);
+      font: var(--type-name); letter-spacing: var(--track-name);
       text-transform: uppercase;
       white-space: nowrap;
       color: var(--color-accent);
@@ -214,8 +260,8 @@
     .nav__links li { display: flex; }
     .nav__links a {
       display: flex; align-items: center;
-      padding: 0 1.25rem;
-      font-size: 0.85rem; letter-spacing: 0.06em;
+      padding: 0 var(--space-5);
+      font: var(--type-label); letter-spacing: var(--track-label);
       text-transform: uppercase;
       border-left: 1px solid transparent;
       white-space: nowrap;
@@ -244,16 +290,16 @@
     /* Action links separator — modal openers are a different kind of thing */
     .nav__links .nav__action-sep {
       display: flex; align-items: center;
-      padding: 0 0.2rem;
+      padding: 0 var(--space-1);
       opacity: 0.15;
-      font-size: 0.5rem;
+      font-size: var(--icon-s);
       letter-spacing: 0;
       user-select: none;
     }
 
     .nav__links a.nav__cta {
       background: var(--color-accent); color: #fff;
-      border-left-color: var(--color-accent); font-weight: 700;
+      border-left-color: var(--color-accent);
     }
     .nav__links a.nav__cta:hover { background: var(--color-fg); color: var(--color-bg); border-left-color: var(--color-fg); }
 
@@ -265,7 +311,7 @@
       border-left: 1px solid var(--color-border);
       color: var(--color-fg);
       cursor: pointer;
-      font-size: 1rem;
+      font-size: var(--icon-s);
       flex-shrink: 0;
       margin-left: auto; /* pushes controls right when links are hidden */
       transition: background 200ms ease, var(--t-theme);
@@ -296,12 +342,11 @@
     }
     .nav__lang-btn {
       display: flex; align-items: center; justify-content: center;
-      padding: 0 1.1rem;
+      padding: 0 var(--space-4);
       background: none; border: none;
       border-left: 1px solid var(--color-border);
       color: var(--color-fg);
-      font-family: var(--font-display);
-      font-size: 0.9rem; letter-spacing: 0.12em;
+      font: var(--type-name); letter-spacing: var(--track-name);
       cursor: pointer; white-space: nowrap;
       transition: background 200ms ease, color 200ms ease, var(--t-theme);
     }
@@ -312,10 +357,10 @@
       border-right: 1px solid currentColor;
       border-bottom: 1px solid currentColor;
       transform: rotate(45deg);
-      margin-left: 6px; margin-top: -2px;
+      margin-left: var(--space-2); margin-top: -2px; /* optical */
       transition: transform 200ms ease;
     }
-    .nav__lang.is-open .nav__lang-btn::after { transform: rotate(-135deg); margin-top: 2px; }
+    .nav__lang.is-open .nav__lang-btn::after { transform: rotate(-135deg); margin-top: 2px; /* optical */ }
     .nav__lang-btn:hover,
     .nav__lang.is-open .nav__lang-btn { background: var(--color-fg); color: var(--color-bg); }
     .nav__lang-dropdown {
@@ -337,11 +382,10 @@
     .nav__lang-dropdown li + li { border-top: 1px solid var(--color-border); }
     .nav__lang-dropdown li button {
       display: block; width: 100%;
-      padding: 0.6rem 1.1rem;
+      padding: var(--space-2) var(--space-4);
       background: none; border: none;
       color: var(--color-fg);
-      font-family: var(--font-display);
-      font-size: 0.85rem; letter-spacing: 0.12em;
+      font: var(--type-name); letter-spacing: var(--track-name);
       text-align: center; cursor: pointer;
       transition: background 150ms ease;
     }
@@ -354,8 +398,8 @@
       background: transparent; border: none;
       border-bottom: 1px solid var(--color-mid);
       color: var(--color-fg);
-      font-family: var(--font-body); font-size: 1rem;
-      padding: 0.75rem 2rem 0.75rem 0;
+      font: var(--type-text); letter-spacing: var(--track-text);
+      padding: var(--space-3) var(--space-6) var(--space-3) 0;
       text-align: left; cursor: pointer; outline: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ebebeb' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
@@ -381,10 +425,10 @@
     .custom-select__dropdown li + li { border-top: 1px solid var(--color-mid); }
     .custom-select__dropdown li button {
       display: block; width: 100%;
-      padding: 0.65rem 1rem;
+      padding: var(--space-3) var(--space-4);
       background: none; border: none;
       color: var(--color-fg);
-      font-family: var(--font-body); font-size: 1rem;
+      font: var(--type-text); letter-spacing: var(--track-text);
       text-align: left; cursor: pointer;
       transition: background 150ms ease, color 150ms ease;
     }
@@ -395,8 +439,8 @@
     /* Hamburger */
     .nav__hamburger {
       display: flex; flex-direction: column;
-      justify-content: center; gap: 5px;
-      width: var(--nav-h); padding: 1.1rem;
+      justify-content: center; gap: 5px; /* optical */
+      width: var(--nav-h); padding: var(--space-4);
       cursor: pointer; border: none; background: none; flex-shrink: 0;
     }
     .nav__hamburger span {
@@ -415,8 +459,8 @@
       z-index: 1001; /* above nav (1000) so the ✕ button is always clickable */
       flex-direction: column; align-items: stretch;
       overflow-y: auto;
-      padding-top: clamp(3.5rem, 10vh, 6rem);
-      padding-bottom: 4.5rem;
+      padding-top: clamp(var(--space-8), 10vh, var(--space-9));
+      padding-bottom: var(--space-8);
       transition: var(--t-theme);
       /* clip from top for entry animation */
       clip-path: inset(0 0 100% 0);
@@ -434,10 +478,9 @@
     }
 
     .nav__overlay a {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      letter-spacing: 0.04em; text-transform: uppercase;
-      padding: 0.6rem var(--pad);
+      font: var(--type-title); letter-spacing: var(--track-title);
+      text-transform: uppercase;
+      padding: var(--space-2) var(--pad);
       border-bottom: 1px solid var(--color-border);
       transition: color 150ms ease;
       opacity: 0;
@@ -462,30 +505,28 @@
     /* Overlay brand footer */
     .nav__overlay-footer {
       margin-top: auto;
-      padding: 1.5rem var(--pad);
+      padding: var(--space-5) var(--pad);
       display: flex; align-items: center; justify-content: space-between;
       opacity: 0;
       transition: opacity 400ms ease 350ms;
     }
     .nav__overlay.is-open .nav__overlay-footer { opacity: 1; }
     .nav__overlay-footer-brand {
-      font-family: var(--font-display);
-      font-size: 0.85rem; letter-spacing: 0.1em;
+      font: var(--type-label); letter-spacing: var(--track-label);
       text-transform: uppercase; opacity: 0.25;
     }
     .nav__overlay-footer-meta {
-      font-size: 0.75rem; opacity: 0.2;
-      letter-spacing: 0.04em;
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.2;
     }
 
     /* Close button — properly positioned, visible, functional */
     .nav__close {
       position: absolute;
-      top: 0; right: 1rem;
+      top: 0; right: var(--space-4);
       width: var(--nav-h); height: var(--nav-h);
       background: none; border: none;
       color: var(--color-fg);
-      font-size: 1.4rem; line-height: 1;
+      font-size: var(--icon-m);
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       z-index: 1001;
@@ -496,8 +537,8 @@
     /* ═══════════════════════════════════════════
        LAYOUT
     ═══════════════════════════════════════════ */
-    .container_all     { padding: 0 1rem 1rem; }
-    .container_content { padding-top: calc(var(--nav-h) + 1rem); }
+    .container_all     { padding: 0 var(--space-4) var(--space-4); }
+    .container_content { padding-top: calc(var(--nav-h) + var(--space-4)); }
 
     /* ═══════════════════════════════════════════
        SCROLL REVEAL — base state (JS adds .revealed)
@@ -548,7 +589,7 @@
       justify-content: center; align-items: flex-start;
       gap: var(--gap);
       min-height: 89vh;
-      margin: 1rem 0 2rem;
+      margin: var(--space-4) 0 var(--space-6);
       padding: var(--pad);
       border: 1px solid var(--color-border);
       transition: var(--t-theme);
@@ -561,10 +602,9 @@
     .hero__intro {
       opacity: 0; transform: translateY(20px);
       animation: heroIn 900ms var(--ease-out) 280ms forwards;
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      line-height: 1.2; max-width: 55ch;
-      font-weight: 400; opacity: 0;
+      font: var(--type-subheading); letter-spacing: var(--track-subheading);
+      max-width: 55ch;
+      opacity: 0;
     }
     @keyframes heroIn {
       to { opacity: 0.7; transform: translateY(0); }
@@ -578,7 +618,7 @@
     /* ═══════════════════════════════════════════
        SECTION WRAPPER
     ═══════════════════════════════════════════ */
-    .section { position: relative; margin-bottom: 2rem; }
+    .section { position: relative; margin-bottom: var(--space-6); }
 
     .section_wrapper {
       position: relative; display: grid;
@@ -594,10 +634,10 @@
     .section_wrapper > h2 { grid-column: 1 / -1; }
 
     .caption {
-      grid-column: 1 / -1; padding-bottom: 2rem;
-      font-size: 1rem; opacity: 0.4;
+      grid-column: 1 / -1; padding-bottom: var(--space-6);
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.4;
     }
-    .caption .text-span { font-size: 0.8rem; }
+    .caption .text-span { font: var(--type-small); letter-spacing: var(--track-small);}
 
     /* ═══════════════════════════════════════════
        ÜBER — 3-col
@@ -607,13 +647,13 @@
       min-height: 100vh; grid-template-columns: repeat(3, 1fr);
       column-gap: var(--gap); row-gap: var(--gap);
     }
-    .wrapper_text { display: grid; grid-template-columns: 1fr; row-gap: 1rem; align-content: start; }
+    .wrapper_text { display: grid; grid-template-columns: 1fr; row-gap: var(--space-4); align-content: start; }
     .h3_subtitle {
       min-height: 7vh; align-self: center;
-      padding-bottom: 0.75rem;
+      padding-bottom: var(--space-3);
       border-bottom: 1px solid var(--color-border);
-      font-size: 1.1rem; font-weight: 700;
-      letter-spacing: 0.04em; text-transform: uppercase;
+      font: var(--type-subheading); letter-spacing: var(--track-subheading);
+      text-transform: uppercase;
       transition: var(--t-theme);
     }
 
@@ -634,14 +674,13 @@
     .photo-grid__link {
       grid-column: 1 / -1;
       text-align: center;
-      margin-top: 0.5rem;
+      margin-top: var(--space-2);
     }
     .photo-grid__link a {
-      font-size: 0.8rem;
+      font: var(--type-small); letter-spacing: var(--track-small);
       color: var(--color-text);
       opacity: 0.35;
       text-decoration: none;
-      letter-spacing: 0.08em;
       transition: opacity 200ms;
     }
     .photo-grid__link a:hover { opacity: 0.8; }
@@ -660,7 +699,7 @@
     .schedule--days {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
+      gap: var(--space-5);
     }
     .schedule-card {
       border: 1px solid var(--color-border);
@@ -672,22 +711,19 @@
       border-color: var(--color-accent);
     }
     .schedule-card__header {
-      padding: 1.2rem 1.4rem;
+      padding: var(--space-4) var(--space-5);
       border-bottom: 1px solid var(--color-border);
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: var(--space-2);
     }
     .schedule-card__day {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 2.2vw, 2.2rem);
-      line-height: 1; text-transform: uppercase;
-      letter-spacing: 0.01em;
+      font: var(--type-subheading); letter-spacing: var(--track-subheading);
+      text-transform: uppercase;
     }
     .schedule-card__location {
-      font-size: 0.8rem; font-weight: 700;
-      letter-spacing: 0.02em;
-      display: flex; align-items: center; gap: 0.4rem;
+      font: var(--type-small); letter-spacing: var(--track-small);
+      display: flex; align-items: center; gap: var(--space-2);
       cursor: pointer;
       opacity: 0.55;
       transition: color 150ms ease, opacity 150ms ease;
@@ -695,28 +731,26 @@
     .schedule-card__location:hover,
     .schedule-card:hover .schedule-card__location { color: var(--color-accent); opacity: 1; }
     .schedule-card__slots {
-      padding: 0.6rem 1.4rem 1rem;
+      padding: var(--space-2) var(--space-5) var(--space-4);
     }
     .schedule-slot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.65rem 0;
+      padding: var(--space-3) 0;
       border-bottom: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
     }
     .schedule-slot:last-child { border-bottom: none; }
     .schedule-slot__time {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
+      font: var(--type-name); letter-spacing: var(--track-name);
     }
     .schedule-slot__group {
-      font-size: 0.82rem; font-weight: 700;
-      letter-spacing: 0.06em; opacity: 0.5;
+      font: var(--type-label); letter-spacing: var(--track-label);
+      opacity: 0.5;
       text-transform: uppercase;
     }
     .schedule-row__location-pin {
-      font-size: 0.75rem; opacity: 0.4;
+      font-size: var(--icon-s); opacity: 0.4;
       flex-shrink: 0;
       transition: opacity 150ms ease;
     }
@@ -737,7 +771,7 @@
       z-index: 1100;
       background: rgba(0,0,0,0);
       align-items: center; justify-content: center;
-      padding: 2rem;
+      padding: var(--space-6);
       opacity: 0; pointer-events: none;
       transition: background 380ms var(--ease-out), opacity 380ms var(--ease-out);
     }
@@ -761,22 +795,21 @@
     }
     .map-modal__header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0.9rem 1.25rem;
+      padding: var(--space-4) var(--space-5);
       border-bottom: 1px solid var(--color-border);
       flex-shrink: 0;
     }
     .map-modal__title {
-      font-family: var(--font-display);
-      font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase;
+      font: var(--type-name); letter-spacing: var(--track-name);
+      text-transform: uppercase;
     }
     .map-modal__address {
-      font-size: 0.78rem; opacity: 0.45; margin-top: 0.15rem;
-      letter-spacing: 0.02em;
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.45; margin-top: var(--space-1);
     }
     .map-modal__close {
       background: none; border: none; cursor: pointer;
-      color: var(--color-fg); font-size: 0.9rem; opacity: 0.55;
-      padding: 0.25rem; transition: opacity 150ms ease, transform 150ms ease;
+      color: var(--color-fg); font-size: var(--icon-s); opacity: 0.55;
+      padding: var(--space-1); transition: opacity 150ms ease, transform 150ms ease;
       flex-shrink: 0;
     }
     .map-modal__close:hover { opacity: 1; transform: scale(1.15); color: var(--color-accent); }
@@ -790,27 +823,26 @@
     .map-modal__info {
       display: grid;
       grid-template-columns: 1fr auto;
-      align-items: center; gap: 1rem;
-      padding: 0.85rem 1.25rem;
+      align-items: center; gap: var(--space-4);
+      padding: var(--space-3) var(--space-5);
       border-top: 1px solid var(--color-border);
       flex-shrink: 0;
     }
     .map-modal__info-name {
-      font-size: 0.7rem; letter-spacing: 0.08em;
+      font: var(--type-label); letter-spacing: var(--track-label);
       text-transform: uppercase;
     }
     .map-modal__info-street {
-      font-size: 0.65rem; opacity: 0.4;
-      letter-spacing: 0.04em; margin-top: 3px;
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.4;
+      margin-top: var(--space-1);
     }
     .map-modal__directions {
-      display: flex; align-items: center; gap: 7px;
-      padding: 0.45rem 1rem;
+      display: flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
       background: var(--color-accent); border: none;
       color: #fff;
-      font-family: var(--font-body);
-      font-size: 0.6rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase;
+      font: var(--type-label); letter-spacing: var(--track-label);
+      text-transform: uppercase;
       cursor: pointer; white-space: nowrap;
       text-decoration: none;
       transition: background 150ms;
@@ -818,9 +850,8 @@
     .map-modal__directions:hover { filter: brightness(1.15); }
     .map-modal__directions svg { flex-shrink: 0; }
     .map-modal__coords {
-      font-size: 0.5rem; opacity: 0.2;
-      letter-spacing: 0.06em;
-      padding: 0 1.25rem 0.6rem;
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.2;
+      padding: 0 var(--space-5) var(--space-2);
       flex-shrink: 0;
     }
 
@@ -830,7 +861,7 @@
       z-index: 1100;
       background: rgba(0,0,0,0);
       align-items: center; justify-content: center;
-      padding: 2rem;
+      padding: var(--space-6);
       opacity: 0; pointer-events: none;
       transition: background 380ms var(--ease-out), opacity 380ms var(--ease-out);
     }
@@ -854,18 +885,18 @@
     }
     .legal-modal__header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0.9rem 1.25rem;
+      padding: var(--space-4) var(--space-5);
       border-bottom: 1px solid var(--color-border);
       flex-shrink: 0;
     }
     .legal-modal__tabs {
-      display: flex; gap: 1.5rem;
+      display: flex; gap: var(--space-5);
     }
     .legal-modal__tab {
       background: none; border: none; cursor: pointer;
-      color: var(--color-fg); font-family: var(--font-display);
-      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
-      opacity: 0.35; padding: 0.25rem 0;
+      color: var(--color-fg); font: var(--type-name); letter-spacing: var(--track-name);
+      text-transform: uppercase;
+      opacity: 0.35; padding: var(--space-1) 0;
       border-bottom: 2px solid transparent;
       transition: opacity 150ms ease, border-color 150ms ease;
     }
@@ -875,24 +906,24 @@
     }
     .legal-modal__close {
       background: none; border: none; cursor: pointer;
-      color: var(--color-fg); font-size: 0.9rem; opacity: 0.55;
-      padding: 0.25rem; transition: opacity 150ms ease, transform 150ms ease;
+      color: var(--color-fg); font-size: var(--icon-s); opacity: 0.55;
+      padding: var(--space-1); transition: opacity 150ms ease, transform 150ms ease;
       flex-shrink: 0;
     }
     .legal-modal__close:hover { opacity: 1; transform: scale(1.15); color: var(--color-accent); }
     .legal-modal__body {
-      overflow-y: auto; padding: 1.5rem 1.25rem;
-      font-size: 0.88rem; line-height: 1.7;
+      overflow-y: auto; padding: var(--space-5) var(--space-5);
+      font: var(--type-small); letter-spacing: var(--track-small);
     }
     .legal-modal__section { display: none; }
     .legal-modal__section.is-active { display: block; }
     .legal-modal__body h3 {
-      font-family: var(--font-display);
-      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-      opacity: 0.4; margin: 1.5rem 0 0.5rem;
+      font: var(--type-label); letter-spacing: var(--track-label);
+      text-transform: uppercase;
+      opacity: 0.4; margin: var(--space-5) 0 var(--space-2);
     }
     .legal-modal__body h3:first-child { margin-top: 0; }
-    .legal-modal__body p { opacity: 0.75; margin-bottom: 0.5rem; }
+    .legal-modal__body p { opacity: 0.75; margin-bottom: var(--space-2); }
     .legal-modal__body a { border-bottom: 1px solid var(--color-border); }
 
     /* ═══════════════════════════════════════════
@@ -900,24 +931,23 @@
     ═══════════════════════════════════════════ */
     .form-strips {
       display: flex; flex-direction: column; align-items: stretch;
-      gap: 1rem;
-      padding: 3rem var(--pad);
+      gap: var(--space-4);
+      padding: var(--space-7) var(--pad);
     }
     .form-strip {
       display: flex; align-items: center; justify-content: center;
       transition: var(--t-theme);
     }
     .form-strip__title {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font: var(--type-subheading); letter-spacing: var(--track-subheading);
+      text-transform: uppercase; 
       margin: 0;
     }
     .form-strip__cta {
       background: none; border: 1px solid var(--color-border);
       color: var(--color-fg);
-      font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.5rem);
-      letter-spacing: 0.08em; padding: clamp(0.9rem, 1.5vw, 1.2rem) clamp(2rem, 3vw, 3rem);
+      font: var(--type-subheading); letter-spacing: var(--track-subheading);
+      padding: var(--space-4) var(--space-6);
       cursor: pointer; text-transform: uppercase;
       white-space: nowrap; width: 100%;
       border-radius: var(--radius-md);
@@ -937,7 +967,7 @@
       z-index: 1100;
       background: rgba(0,0,0,0);
       align-items: center; justify-content: center;
-      padding: clamp(0.5rem, 3vw, 2rem);
+      padding: clamp(var(--space-2), 3vw, var(--space-6));
       opacity: 0; pointer-events: none;
       transition: background 380ms var(--ease-out), opacity 380ms var(--ease-out);
     }
@@ -969,22 +999,22 @@
     .member-modal__header,
     .camp-modal__header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.2rem clamp(1.5rem, 3vw, 2.5rem);
+      padding: var(--space-4) var(--modal-x);
       border-bottom: 1px solid var(--color-border);
       flex-shrink: 0;
     }
     .contact-modal__title,
     .member-modal__title,
     .camp-modal__title {
-      font-family: var(--font-display);
-      font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase;
+      font: var(--type-name); letter-spacing: var(--track-name);
+      text-transform: uppercase;
     }
     .contact-modal__close,
     .member-modal__close,
     .camp-modal__close {
       background: none; border: none; cursor: pointer;
-      color: var(--color-fg); font-size: 0.9rem; opacity: 0.55;
-      padding: 0.25rem; transition: opacity 150ms ease, transform 150ms ease;
+      color: var(--color-fg); font-size: var(--icon-s); opacity: 0.55;
+      padding: var(--space-1); transition: opacity 150ms ease, transform 150ms ease;
       flex-shrink: 0;
     }
     .contact-modal__close:hover,
@@ -993,8 +1023,8 @@
     .contact-modal__body,
     .member-modal__body,
     .camp-modal__body {
-      overflow-y: auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3.5vw, 2.5rem);
-      display: flex; flex-direction: column; gap: clamp(1rem, 3vw, 2rem);
+      overflow-y: auto; padding: clamp(var(--space-5), 4vw, var(--space-7)) var(--modal-x);
+      display: flex; flex-direction: column; gap: clamp(var(--space-4), 3vw, var(--space-6));
     }
     .contact-modal__body .form-info,
     .member-modal__body .form-info,
@@ -1002,7 +1032,7 @@
       grid-column: unset; padding-right: 0;
       border-right: none;
       border-bottom: 1px solid var(--color-border);
-      padding-bottom: 1.5rem;
+      padding-bottom: var(--space-5);
     }
     .contact-modal__body .form-body,
     .member-modal__body .form-body,
@@ -1022,66 +1052,63 @@
     .camp-modal__body .form-field label { opacity: 0.85; }
 
     /* ── Camp-specific: info table + gallery ── */
-    .camp-intro { padding-bottom: 1.2rem; }
+    .camp-intro { padding-bottom: var(--space-4); }
     .camp-intro__activities {
-      font-size: 0.9rem; opacity: 0.6;
-      letter-spacing: 0.03em;
-      margin-top: 0.4rem;
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.6;
+      margin-top: var(--space-2);
     }
     .camp-details {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.8rem;
-      padding: 1.2rem 0;
+      gap: var(--space-3);
+      padding: var(--space-4) 0;
     }
     .camp-details__card {
-      padding: 1.2rem 1.3rem;
+      padding: var(--space-4) var(--space-5);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
-      display: flex; flex-direction: column; gap: 0.35rem;
+      display: flex; flex-direction: column; gap: var(--space-1);
       transition: border-color 200ms ease;
     }
     .camp-details__card--interactive { cursor: pointer; }
     .camp-details__card--interactive:hover { border-color: var(--color-accent); }
     .camp-details__label {
-      font-size: 0.72rem; text-transform: uppercase;
-      letter-spacing: 0.12em; opacity: 0.4; font-weight: 700;
+      font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase;
+      opacity: 0.4;
     }
     .camp-details__value--primary {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      line-height: 1.2;
+      font: var(--type-name); letter-spacing: var(--track-name);
     }
     .camp-details__value--price { color: var(--color-accent); }
     .camp-details__card--interactive .camp-details__value--primary {
-      display: flex; align-items: center; gap: 0.4rem;
+      display: flex; align-items: center; gap: var(--space-2);
     }
     .camp-details__pin {
-      font-size: 0.7rem; opacity: 0.4;
+      font-size: var(--icon-s); opacity: 0.4;
       transition: opacity 150ms ease;
     }
     .camp-details__card--interactive:hover .camp-details__pin { opacity: 1; }
-    .camp-secondary { padding: 0.8rem 0 1.2rem; }
+    .camp-secondary { padding: var(--space-3) 0 var(--space-4); }
     .camp-secondary__row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 0.5rem 0;
+      padding: var(--space-2) 0;
       border-bottom: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
-      gap: 1rem;
+      gap: var(--space-4);
     }
     .camp-secondary__row:last-child { border-bottom: none; }
     .camp-secondary__label {
-      font-size: 0.72rem; text-transform: uppercase;
-      letter-spacing: 0.1em; opacity: 0.4; font-weight: 700;
+      font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase;
+      opacity: 0.4;
       flex-shrink: 0;
     }
     .camp-secondary__value {
-      font-size: 0.88rem; opacity: 0.7;
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.7;
       text-align: right;
     }
     .camp-secondary__row--note {
-      padding-top: 0.8rem;
+      padding-top: var(--space-3);
     }
     .camp-secondary__row--note .camp-secondary__value {
       text-align: left;
@@ -1091,7 +1118,7 @@
     .camp-modal__gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
+      gap: var(--space-3);
     }
     .camp-modal__gallery img {
       width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
@@ -1107,9 +1134,9 @@
 
     @media (max-width: 768px) {
       .schedule--days { grid-template-columns: 1fr; }
-      .map-modal { padding: 1rem; }
+      .map-modal { padding: var(--space-4); }
       .map-modal__panel { height: 90vh; max-height: none; }
-      .legal-modal { padding: 1rem; }
+      .legal-modal { padding: var(--space-4); }
       .legal-modal__panel { max-height: 92vh; }
       /* contact/member modals use fluid values — no breakpoint overrides needed */
     }
@@ -1119,36 +1146,34 @@
     ═══════════════════════════════════════════ */
     .preise-grid {
       grid-column: 1 / -1; display: grid;
-      grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      grid-template-columns: repeat(3, 1fr); gap: var(--space-4);
     }
     .preise-card {
-      padding: 1.4rem 1.2rem; border: 1px solid var(--color-border);
+      padding: var(--space-5) var(--space-4); border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
-      display: grid; row-gap: 0.6rem; align-content: start;
+      display: grid; row-gap: var(--space-2); align-content: start;
       transition: border-color 200ms ease, var(--t-theme);
     }
     .preise-card:hover { border-color: var(--color-accent); }
-    .preise-card__label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.45; font-weight: 700; }
-    .preise-card__price { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; }
-    .preise-card__unit  { font-size: 0.8rem; opacity: 0.45; margin-top: -0.3rem; }
-    .preise-card__features { list-style: none; padding-top: 0.6rem; border-top: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent); display: grid; row-gap: 0.35rem; }
-    .preise-card__features li { font-size: 0.82rem; opacity: 0.6; padding-left: 0.9rem; position: relative; }
+    .preise-card__label { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; opacity: 0.45; }
+    .preise-card__price { font: var(--type-heading); letter-spacing: var(--track-heading);}
+    .preise-card__unit  { font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.45; margin-top: calc(-1 * var(--space-1)); }
+    .preise-card__features { list-style: none; padding-top: var(--space-2); border-top: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent); display: grid; row-gap: var(--space-1); }
+    .preise-card__features li { font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.6; padding-left: var(--space-4); position: relative; }
     .preise-card__features li::before { content: '—'; position: absolute; left: 0; opacity: 0.3; }
     .preise-card--highlight { border-color: var(--color-accent); }
     .preise-card--highlight .preise-card__price { color: var(--color-accent); }
-    .preise-note { grid-column: 1 / -1; font-size: 0.82rem; opacity: 0.4; padding-top: 0.8rem; }
+    .preise-note { grid-column: 1 / -1; font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.4; padding-top: var(--space-3); }
     .preise-cta {
       grid-column: 1 / -1;
       display: flex;
       justify-content: flex-start;
-      padding-top: 1.5rem;
+      padding-top: var(--space-5);
     }
     .preise-cta__btn {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
+      font: var(--type-name); letter-spacing: var(--track-name);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 0.8rem 2rem;
+      padding: var(--space-3) var(--space-6);
       border: 1px solid var(--color-accent);
       color: var(--color-accent);
       background: transparent;
@@ -1165,24 +1190,24 @@
        TEAM
     ═══════════════════════════════════════════ */
     .team-grid { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
-    .team-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.75rem; }
+    .team-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-3); }
     .team-card img {
       width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top;
       border-radius: var(--radius-md); display: block;
       transition: transform 500ms var(--ease-out), filter 300ms ease;
     }
     /* No hover — images are not interactive */
-    .heading-4 { font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; text-align: center; padding: 0.5rem 0; }
-    .heading-3 { font-size: 1rem; font-weight: 400; text-align: center; line-height: 1.6; opacity: 0.65; }
+    .heading-4 { font: var(--type-subheading); letter-spacing: var(--track-subheading); text-align: center; padding: var(--space-2) 0; }
+    .heading-3 { font: var(--type-small); letter-spacing: var(--track-small); text-align: center; opacity: 0.65; }
 
     /* Team secondary grid — compact trainer cards */
     .team-grid--secondary {
       grid-column: 1 / -1;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1.2rem;
-      margin-top: 3rem;
-      padding-top: 3rem;
+      gap: var(--space-4);
+      margin-top: var(--space-7);
+      padding-top: var(--space-7);
       border-top: 1px solid var(--color-border);
     }
     .team-card--small {
@@ -1190,56 +1215,44 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 1.2rem 0.8rem;
+      padding: var(--space-4) var(--space-3);
       border-radius: var(--radius-md);
     }
     .team-card--small img {
       width: 180px; height: 180px;
       border-radius: var(--radius-sm);
       object-fit: cover;
-      margin-bottom: 0.8rem;
+      margin-bottom: var(--space-3);
       transition: transform 500ms var(--ease-out), filter 300ms ease;
     }
     /* No hover — expandable cards, but image zoom is misleading */
     .team-card--small .team-small__name {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
+      font: var(--type-name); letter-spacing: var(--track-name);
       text-transform: uppercase;
-      letter-spacing: 0.01em;
-      line-height: 1.2;
     }
     .team-card--small .team-small__role {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font: var(--type-small); letter-spacing: var(--track-small);
       opacity: 0.5;
-      margin-top: 0.3rem;
+      margin-top: var(--space-1);
     }
     .team-card--small .team-small__since {
-      font-size: 0.72rem;
+      font: var(--type-small); letter-spacing: var(--track-small);
       opacity: 0.35;
-      margin-top: 0.15rem;
+      margin-top: var(--space-1);
     }
 
     /* Team small — expandable bio */
     .team-card--small .team-small__bio {
-      font-size: 0.8rem; line-height: 1.6;
+      font: var(--type-small); letter-spacing: var(--track-small);
       opacity: 0; max-height: 0; overflow: hidden;
       transition: max-height 400ms ease, opacity 300ms ease, margin 300ms ease;
       margin-top: 0;
     }
     .team-card--small.is-expanded .team-small__bio {
       opacity: 0.6; max-height: 60rem;
-      margin-top: 0.6rem;
+      margin-top: var(--space-2);
     }
     .team-card--small[data-expandable] { cursor: pointer; }
-    .team-card--small[data-expandable] .team-small__name::after {
-      content: ' +'; font-size: 0.6em; opacity: 0.4;
-      transition: transform 200ms ease; display: inline-block;
-    }
-    .team-card--small[data-expandable].is-expanded .team-small__name::after {
-      content: ' −';
-    }
 
     .team-card--small .team-small__bio { text-align: left; }
 
@@ -1247,7 +1260,7 @@
        FUNAKOSHI RULES — GRID
     ═══════════════════════════════════════════ */
     .rules-grid-section {
-      padding: 5rem 0 4rem;
+      padding: var(--space-8) 0;
       border-top: 1px solid color-mix(in srgb, var(--color-border) 15%, transparent);
     }
     .rules-grid-section .section_wrapper {
@@ -1256,25 +1269,23 @@
     .rules-grid__header {
       grid-column: 1 / -1;
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: var(--space-7);
       opacity: 0; transform: translateY(20px);
       transition: opacity 900ms ease, transform 900ms ease;
     }
     .rules-grid__header.revealed { opacity: 1; transform: none; }
     .rules-grid__subtitle {
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      opacity: 0.3; margin-bottom: 0.6rem;
+      font: var(--type-label); letter-spacing: var(--track-label);
+      text-transform: uppercase;
+      opacity: 0.3; margin-bottom: var(--space-2);
     }
     .rules-grid__title {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
-      text-transform: uppercase; letter-spacing: 0.01em; line-height: 1;
+      font: var(--type-heading); letter-spacing: var(--track-heading);
+      text-transform: uppercase; 
     }
     .rules-grid__author {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2vw, 1.6rem);
-      text-transform: uppercase; opacity: 0.4; margin-top: 0.3rem;
+      font: var(--type-name); letter-spacing: var(--track-name);
+      text-transform: uppercase; opacity: 0.4; margin-top: var(--space-1);
     }
 
     /* Grid — 4 columns, 5 rows */
@@ -1288,9 +1299,9 @@
     /* Individual cell */
     .rules-grid__item {
       position: relative;
-      padding: 1.2rem 1.4rem;
+      padding: var(--space-4) var(--space-5);
       border: 1px solid color-mix(in srgb, var(--color-border) 12%, transparent);
-      display: flex; flex-direction: column; gap: 0.4rem;
+      display: flex; flex-direction: column; gap: var(--space-2);
       opacity: 0; transform: translateY(10px);
       transition: opacity 400ms ease, transform 400ms ease,
                   background 350ms ease, border-color 300ms ease,
@@ -1352,8 +1363,8 @@
       z-index: 10;
       display: none;
       flex-direction: column;
-      gap: 0.5rem;
-      padding: 1.6rem 1.8rem;
+      gap: var(--space-2);
+      padding: var(--space-5) var(--space-6);
       background: color-mix(in srgb, var(--color-bg) 88%, transparent);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -1366,20 +1377,15 @@
     }
     .rules-grid__overlay.is-visible { opacity: 1; transform: scale(1); }
     .rules-grid__overlay__num {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 4.5vw, 5.5rem);
-      line-height: 1;
+      font: var(--type-title); letter-spacing: var(--track-title);
       color: var(--color-fg);
     }
     .rules-grid__overlay__text {
       flex: 1;
       display: flex;
       align-items: flex-end;
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.2vw, 4.2rem);
-      line-height: 1.05;
+      font: var(--type-heading); letter-spacing: var(--track-heading);
       text-transform: uppercase;
-      letter-spacing: 0.01em;
       color: var(--color-accent);
     }
 
@@ -1419,9 +1425,7 @@
 
     /* Number — stage 1: pops in first with spring scale */
     .rules-grid__num {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 2vw, 2rem);
-      line-height: 1;
+      font: var(--type-subheading); letter-spacing: var(--track-subheading);
       color: var(--color-accent);
       opacity: 0;
       transform: scale(0.75);
@@ -1436,11 +1440,8 @@
 
     /* Rule text — stage 2: slides up 80ms after num */
     .rules-grid__text {
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 1.3vw, 1.3rem);
-      line-height: 1.25;
+      font: var(--type-name); letter-spacing: var(--track-name);
       text-transform: uppercase;
-      letter-spacing: 0.01em;
       color: var(--color-text);
       opacity: 0;
       transform: translateY(6px);
@@ -1480,7 +1481,7 @@
     }
     @media (max-width: 479px) {
       .rules-grid { grid-template-columns: 1fr; }
-      .rules-grid__item { padding: 1rem; }
+      .rules-grid__item { padding: var(--space-4); }
     }
 
     /* ═══════════════════════════════════════════
@@ -1492,10 +1493,9 @@
     .aktivitaet-card:hover figure { border-color: var(--color-accent); }
     .aktivitaet-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), filter 600ms ease; }
     .aktivitaet-card:hover img { transform: scale(1.06); filter: brightness(1.05); }
-    .heading-4._2 { font-family: var(--font-display); font-size: 2rem; font-weight: 400; margin-top: 1rem; }
+    .heading-4._2 { font: var(--type-subheading); letter-spacing: var(--track-subheading); margin-top: var(--space-4); }
     .aktivitaet-card__desc {
-      font-size: 0.88rem;
-      line-height: 1.6;
+      font: var(--type-small); letter-spacing: var(--track-small);
       opacity: 0.65;
       max-height: 0;
       overflow: hidden;
@@ -1503,22 +1503,26 @@
       margin-top: 0;
     }
     .aktivitaet-card.is-open .aktivitaet-card__desc {
-      max-height: 20rem;
-      margin-top: 0.8rem;
+      max-height: 60rem;
+      margin-top: var(--space-3);
       opacity: 0.65;
     }
-    .aktivitaet-card .heading-4._2::after {
-      content: '›';
-      font-size: 0.7em;
-      opacity: 0.35;
-      margin-left: 0.5em;
-      transition: transform 250ms var(--ease-out), opacity 250ms ease;
+    /* Arrow for everything that unfolds: activities and trainers with a bio */
+    .aktivitaet-card .heading-4._2::after,
+    .team-card--small[data-expandable] .team-small__name::after {
+      content: '';
       display: inline-block;
-      transform: rotate(90deg);
+      width: 0.5em; height: 0.5em;
+      margin-left: var(--space-3);
+      border-right: 2px solid var(--color-accent);
+      border-bottom: 2px solid var(--color-accent);
+      vertical-align: 0.2em;
+      transform: rotate(45deg);
+      transition: transform 250ms var(--ease-out);
     }
-    .aktivitaet-card.is-open .heading-4._2::after {
-      transform: rotate(-90deg);
-      opacity: 0.6;
+    .aktivitaet-card.is-open .heading-4._2::after,
+    .team-card--small[data-expandable].is-expanded .team-small__name::after {
+      transform: translateY(0.2em) rotate(-135deg);
     }
 
     /* Camp badge — appears on expand over the image */
@@ -1530,14 +1534,12 @@
     .aktivitaet-card__img-wrap img { border-radius: 0; }
     .aktivitaet-card__badge {
       position: absolute;
-      bottom: 0.6rem; right: 0.6rem;
+      bottom: var(--space-2); right: var(--space-2);
       background: var(--color-accent);
       color: #fff;
-      font-family: var(--font-display);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
+      font: var(--type-name); letter-spacing: var(--track-name);
       text-transform: uppercase;
-      padding: 0.4rem 0.8rem;
+      padding: var(--space-2) var(--space-3);
       border-radius: var(--radius-sm);
       text-decoration: none;
       opacity: 0; transform: translateY(8px);
@@ -1556,13 +1558,13 @@
     ═══════════════════════════════════════════ */
     .form-info {
       grid-column: 1 / 3; display: flex;
-      flex-direction: column; gap: 1.5rem;
-      padding-right: 4rem;
+      flex-direction: column; gap: var(--space-5);
+      padding-right: var(--space-8);
       border-right: 1px solid var(--color-border);
       transition: var(--t-theme);
     }
     .form-info p { opacity: 0.7; }
-    .form-info__detail { font-size: 0.85rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.08em; }
+    .form-info__detail { font: var(--type-label); letter-spacing: var(--track-label); opacity: 0.5; text-transform: uppercase; }
 
     .form-body     { grid-column: 3 / 7; }
     .form-body--full { grid-column: 1 / -1; }
@@ -1570,8 +1572,8 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); row-gap: var(--gap); }
     .form-grid--full { grid-column: 1 / -1; }
 
-    .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
-    .form-field label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; font-weight: 700; }
+    .form-field { display: flex; flex-direction: column; gap: var(--space-2); }
+    .form-field label:where(:not(.check-item)) { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; opacity: 0.6; }
 
     /* Input / textarea / select base */
     .form-field input,
@@ -1581,9 +1583,8 @@
       border: none;
       border-bottom: 1px solid var(--color-mid);
       color: var(--color-fg);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      padding: 0.75rem 0;
+      font: var(--type-text); letter-spacing: var(--track-text);
+      padding: var(--space-3) 0;
       outline: none;
       transition: border-color 200ms ease, color 400ms ease;
       width: 100%;
@@ -1604,7 +1605,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ebebeb' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 0.25rem center;
-      padding-right: 1.75rem;
+      padding-right: var(--space-6);
     }
     [data-theme="light"] .form-field select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23141414' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -1614,7 +1615,7 @@
     .form-field select option {
       background: var(--color-bg);
       color: var(--color-fg);
-      padding: 0.5rem;
+      padding: var(--space-2);
       font-family: var(--font-body);
     }
     .form-field select option:checked,
@@ -1624,8 +1625,8 @@
     }
 
     /* Radio / checkbox */
-    .form-field--check .check-group { display: flex; flex-direction: column; gap: 0.75rem; }
-    .check-item { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; font-size: 1rem; }
+    .form-field--check .check-group { display: flex; flex-direction: column; gap: var(--space-3); }
+    .check-item { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; font: var(--type-text); letter-spacing: var(--track-text);}
     .check-item input[type="checkbox"],
     .check-item input[type="radio"] {
       appearance: none; width: 1.1rem; height: 1.1rem;
@@ -1644,11 +1645,11 @@
 
     /* Submit button */
     .form-submit {
-      display: inline-flex; align-items: center; gap: 0.75rem;
+      display: inline-flex; align-items: center; gap: var(--space-3);
       background: none; border: 1px solid var(--color-border);
       color: var(--color-fg);
-      font-family: var(--font-display); font-size: 1.4rem;
-      letter-spacing: 0.08em; padding: 1rem 2rem;
+      font: var(--type-name); letter-spacing: var(--track-name);
+      padding: var(--space-4) var(--space-6);
       border-radius: var(--radius-sm);
       cursor: pointer; margin-top: var(--gap);
       transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 150ms ease;
@@ -1658,16 +1659,16 @@
     .form-submit--accent { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
     .form-submit--accent:hover { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
     .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-    .form-msg { margin-top: 1.5rem; padding: 1rem 1.5rem; border-radius: var(--radius-sm); font-size: 0.95rem; line-height: 1.5; }
+    .form-msg { margin-top: var(--space-5); padding: var(--space-4) var(--space-5); border-radius: var(--radius-sm); font: var(--type-small); letter-spacing: var(--track-small);}
     .form-msg--ok { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
     .form-msg--err { background: #fce4ec; color: #c62828; border: 1px solid #ef9a9a; }
 
     .form-divider {
       grid-column: 1 / -1;
-      font-size: 0.75rem; text-transform: uppercase;
-      letter-spacing: 0.12em; opacity: 0.4;
-      padding-top: 1.5rem; border-top: 1px solid var(--color-border);
-      margin-top: 0.5rem; transition: var(--t-theme);
+      font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase;
+      opacity: 0.4;
+      padding-top: var(--space-5); border-top: 1px solid var(--color-border);
+      margin-top: var(--space-2); transition: var(--t-theme);
     }
 
     /* ═══════════════════════════════════════════
@@ -1675,37 +1676,37 @@
     ═══════════════════════════════════════════ */
     .footer {
       display: grid; grid-template-columns: 2fr 1fr 1.5fr 1fr auto;
-      gap: 1.5rem 2.5rem;
-      padding: 3rem var(--pad) 2rem;
+      gap: var(--space-5) var(--space-7);
+      padding: var(--space-7) var(--pad) var(--space-6);
       border-top: 1px solid color-mix(in srgb, var(--color-border) 20%, transparent);
-      margin-top: 4rem;
+      margin: var(--space-8) var(--space-4) 0;
       transition: var(--t-theme);
     }
     .footer__brand { grid-column: 1 / 2; }
-    .footer__brand-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.6rem; }
-    .footer__brand h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); opacity: 0.9; }
-    .footer__brand p  { opacity: 0.35; font-size: 0.95rem; }
+    .footer__brand-header { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+    .footer__brand h2 { font: var(--type-subheading); letter-spacing: var(--track-subheading); opacity: 0.9; }
+    .footer__brand p  { opacity: 0.35; font: var(--type-small); letter-spacing: var(--track-small);}
     .footer__brand-logo { width: 48px; height: 48px; opacity: 0.7; }
-    .footer__social { display: flex; gap: 0.8rem; margin-top: 1rem; }
+    .footer__social { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
     .footer__social a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; opacity: 0.4; transition: opacity 150ms ease; }
     .footer__social a:hover { opacity: 1; }
     .footer__social svg { width: 18px; height: 18px; fill: currentColor; }
-    .footer__col h3   { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.35; font-weight: 700; margin-bottom: 0.9rem; }
-    .footer__col ul   { list-style: none; display: grid; row-gap: 0.6rem; }
-    .footer__col ul li a { font-size: 0.95rem; opacity: 0.5; transition: opacity 150ms ease; }
+    .footer__col h3   { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; opacity: 0.35; margin-bottom: var(--space-4); }
+    .footer__col ul   { font: var(--type-small); letter-spacing: var(--track-small); list-style: none; display: grid; row-gap: var(--space-2); }
+    .footer__col ul li a { font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.5; transition: opacity 150ms ease; }
     .footer__col ul li a:hover { opacity: 1; }
     .footer__sportunion {
-      display: flex; align-items: center; gap: 0.6rem;
-      margin-top: 1.2rem; padding-top: 1rem;
+      display: flex; align-items: center; gap: var(--space-2);
+      margin-top: var(--space-4); padding-top: var(--space-4);
       border-top: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
     }
     .footer__sportunion-logo { height: 28px; width: auto; opacity: 0.7; }
-    .footer__sportunion span { font-size: 0.88rem; opacity: 0.6; }
+    .footer__sportunion span { font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.6; }
     .footer__bottom {
-      grid-column: 1 / -1; padding-top: 1.5rem; margin-top: 0.5rem;
+      grid-column: 1 / -1; padding-top: var(--space-5); margin-top: var(--space-2);
       border-top: 1px solid color-mix(in srgb, var(--color-border) 10%, transparent);
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.82rem; opacity: 0.3;
+      font: var(--type-small); letter-spacing: var(--track-small); opacity: 0.3;
     }
 
     /* ═══════════════════════════════════════════
@@ -1720,12 +1721,13 @@
        RESPONSIVE — tablet ≤1280px
     ═══════════════════════════════════════════ */
     @media (max-width: 1280px) {
+      :root { --pad: var(--space-6); }
       .nav__lang     { border-right: 1px solid var(--color-border); }
-      .section_wrapper { grid-template-columns: 1fr; padding: 3rem 2rem; min-height: auto; }
+      .section_wrapper { grid-template-columns: 1fr; padding: var(--space-7) var(--space-6); min-height: auto; }
       .grid { grid-template-columns: 1fr; min-height: auto; }
       .aktivitaeten-grid { grid-template-columns: repeat(3, 1fr); }
       .preise-grid   { grid-template-columns: repeat(2, 1fr); }
-      .form-info { grid-column: 1 / -1; padding-right: 0; border-right: none; border-bottom: 1px solid var(--color-border); padding-bottom: 2rem; }
+      .form-info { grid-column: 1 / -1; padding-right: 0; border-right: none; border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-6); }
       .form-body { grid-column: 1 / -1; }
       .form-grid { grid-template-columns: 1fr; }
       .footer { grid-template-columns: 1fr 1fr 1fr 1fr; }
@@ -1739,31 +1741,32 @@
       .team-grid { grid-template-columns: 1fr; }
       .team-card { justify-items: center; }
       .team-card img { max-width: 400px; }
-      .team-grid--secondary { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.8rem; }
+      .team-grid--secondary { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
       .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .aktivitaeten-grid { grid-template-columns: 1fr; }
       .preise-grid { grid-template-columns: 1fr; }
       .footer { grid-template-columns: 1fr 1fr; }
       .footer__brand { grid-column: 1 / -1; }
-      .footer__bottom { flex-wrap: wrap; gap: 0.4rem; }
+      .footer__bottom { flex-wrap: wrap; gap: var(--space-2); }
     }
 
     /* ═══════════════════════════════════════════
        RESPONSIVE — mobile ≤479px
     ═══════════════════════════════════════════ */
     @media (max-width: 479px) {
-      :root { --pad: 1.5rem 1rem; }
+      :root { --pad: var(--space-4); }
       .nav { left: 0; right: 0; }
-      .nav__logo { padding: 0 0.75rem; font-size: 0.95rem; letter-spacing: 0.05em; }
-      .nav__theme { width: 3rem; }
-      .nav__lang-btn { padding: 0 0.7rem; font-size: 0.8rem; }
-      .nav__hamburger { width: 3rem; padding: 0.9rem; }
-      .hero { padding: 2rem 1rem; min-height: 70vh; }
-      .section_wrapper { padding: 2rem 1rem; }
+      .nav__logo { padding: 0 var(--space-3); }
+      .nav__theme, .nav__contact-icon { width: 3rem; }
+      .nav__lang-btn { padding: 0 var(--space-3); }
+      .nav__hamburger { width: 3rem; padding: var(--space-4); }
+      .hero { padding: var(--space-6) var(--space-4); min-height: 70vh; }
+      .section_wrapper { padding: var(--space-6) var(--space-4); }
       .gt-cell--header { display: none; }
-      .footer { grid-template-columns: 1fr; padding: 2rem 1rem; }
+      .footer { grid-template-columns: 1fr; padding: var(--space-6) var(--space-4); }
       .footer__brand { grid-column: 1; }
-      .form-strips { gap: 0.6rem; padding: 2rem 1rem; }
-      .form-strip__cta { width: 100%; text-align: center; white-space: nowrap; padding: 0.9rem 1rem; }
+      .form-strips { gap: var(--space-2); padding: var(--space-6) var(--space-4); }
+      .form-strip__cta { width: 100%; text-align: center; white-space: nowrap; padding: var(--space-4) var(--space-4); }
     }
 
     /* ═══════════════════════════════════════════
@@ -1771,7 +1774,7 @@
     ═══════════════════════════════════════════ */
     .sticker {
       position: fixed;
-      bottom: 2rem; right: 2rem;
+      bottom: var(--space-6); right: var(--space-6);
       z-index: 900;
       display: flex; flex-direction: column;
       width: clamp(180px, 15vw, 220px);
@@ -1801,7 +1804,7 @@
       color: var(--color-fg);
     }
     .sticker__body {
-      padding: 1.4rem 1.2rem 0.6rem;
+      padding: var(--space-5) var(--space-4) var(--space-2);
       overflow: hidden;
       max-height: 400px;
       transition: max-height 350ms cubic-bezier(0.25, 0.1, 0.25, 1),
@@ -1810,26 +1813,24 @@
     }
     .sticker__label {
       display: block;
-      font-size: 0.6rem; font-weight: 700;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      opacity: 0.55; margin-bottom: 0.2rem;
+      font: var(--type-label); letter-spacing: var(--track-label);
+      text-transform: uppercase;
+      opacity: 0.55; margin-bottom: var(--space-1);
     }
     .sticker__headline {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 2.5vw, 2.6rem);
-      line-height: 0.95; text-transform: uppercase;
+      font: var(--type-subheading); letter-spacing: var(--track-subheading);
+      text-transform: uppercase;
     }
     .sticker__detail {
-      font-size: 0.76rem; font-weight: 700;
-      letter-spacing: 0.04em; line-height: 1.5;
-      opacity: 0.7; margin-top: 0.45rem;
+      font: var(--type-small); letter-spacing: var(--track-small);
+      opacity: 0.7; margin-top: var(--space-2);
     }
     .sticker__cta {
-      display: block; margin-top: 0.85rem;
+      display: block; margin-top: var(--space-3);
       background: #fff; color: var(--color-accent);
-      font-family: var(--font-display); font-size: 0.95rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.45rem 0.75rem;
+      font: var(--type-name); letter-spacing: var(--track-name);
+      text-transform: uppercase;
+      padding: var(--space-2) var(--space-3);
       text-decoration: none; text-align: left;
       transition: background 200ms ease, color 200ms ease;
     }
@@ -1837,11 +1838,11 @@
 
     /* ── Sticker close — unified dismiss pattern ── */
     .sticker__close {
-      position: absolute; top: 0.5rem; right: 0.5rem;
+      position: absolute; top: var(--space-2); right: var(--space-2);
       background: none; border: none;
-      color: inherit; font-size: 0.7rem;
+      color: inherit; font-size: var(--icon-s);
       opacity: 0.4; cursor: pointer;
-      padding: 0.25rem;
+      padding: var(--space-1);
       transition: opacity 150ms ease, transform 150ms ease;
       z-index: 1;
     }
@@ -1850,12 +1851,12 @@
 
     .sticker__tab {
       display: flex; align-items: center; justify-content: center;
-      padding: 1rem 1.2rem;
+      padding: var(--space-4) var(--space-4);
       background: none; border: none;
       border-top: 1px solid rgba(255,255,255,0.2);
       width: 100%; text-align: center; cursor: pointer;
-      font-family: var(--font-display);
-      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font: var(--type-name); letter-spacing: var(--track-name);
+      text-transform: uppercase;
       color: inherit; opacity: 0.7;
       min-height: 3rem;
       transition: opacity 150ms ease,
@@ -1872,9 +1873,9 @@
       max-width: 200px;
     }
     .sticker__chevron {
-      font-style: normal; font-size: 0.5rem;
+      font-style: normal; font-size: var(--icon-s);
       transition: transform 350ms cubic-bezier(0.25, 0.1, 0.25, 1);
-      margin-left: 0.5rem; flex-shrink: 0;
+      margin-left: var(--space-2); flex-shrink: 0;
     }
     /* ── Pill state: scroll-driven morph ── */
     .sticker.is-pill {
@@ -1895,7 +1896,7 @@
     }
     .sticker.is-pill .sticker__chevron {
       margin: 0;
-      font-size: 0.75rem;
+      font-size: var(--icon-s);
       transform: none;
       display: flex; align-items: center; justify-content: center;
     }
@@ -1907,10 +1908,10 @@
       right: calc(100% + 8px); top: 50%;
       transform: translateY(-50%);
       background: var(--color-fg); color: var(--color-bg);
-      font-family: var(--font-display);
-      font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+      font: var(--type-label); letter-spacing: var(--track-label);
+      text-transform: uppercase;
       white-space: nowrap;
-      padding: 0.35rem 0.65rem;
+      padding: var(--space-1) var(--space-3);
       border-radius: var(--radius-sm);
       opacity: 0; pointer-events: none;
       transition: opacity 200ms ease;
@@ -1919,7 +1920,7 @@
     .sticker.is-collapsing:hover::after { opacity: 0; }
 
     @media (max-width: 479px) {
-      .sticker { right: 2rem; bottom: 1rem; }
+      .sticker { right: var(--space-6); bottom: var(--space-4); }
       .sticker.is-pill { width: 36px; min-height: 36px; }
       .sticker.is-pill .sticker__tab { min-height: 36px; }
     }
@@ -1940,9 +1941,9 @@
       animation: overlayIn 320ms var(--ease-out) forwards;
     }
     .lightbox__close {
-      position: absolute; top: 0; right: 1rem;
+      position: absolute; top: 0; right: var(--space-4);
       width: var(--nav-h); height: var(--nav-h);
-      background: none; border: none; color: var(--color-fg); font-size: 1.4rem;
+      background: none; border: none; color: var(--color-fg); font-size: var(--icon-m);
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: color 150ms ease, transform 200ms ease;
@@ -1951,22 +1952,22 @@
     .lightbox__close:hover { color: var(--color-accent); transform: scale(1.15); }
     .lightbox__nav {
       position: absolute; top: 10vh; bottom: 10vh; width: 25vw;
-      background: none; border: none; color: var(--color-fg); font-size: 2.5rem;
+      background: none; border: none; color: var(--color-fg); font-size: var(--icon-l);
       cursor: pointer; opacity: 0.6; transition: opacity 200ms;
       display: flex; align-items: center; justify-content: center;
       z-index: 1201;
     }
     .lightbox__nav:hover { opacity: 1; }
-    .lightbox__prev { left: 0; padding-right: 2rem; justify-content: flex-start; padding-left: 1rem; }
-    .lightbox__next { right: 0; padding-left: 2rem; justify-content: flex-end; padding-right: 1rem; }
+    .lightbox__prev { left: 0; padding-right: var(--space-6); justify-content: flex-start; padding-left: var(--space-4); }
+    .lightbox__next { right: 0; padding-left: var(--space-6); justify-content: flex-end; padding-right: var(--space-4); }
     .lightbox__counter {
-      position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
-      color: var(--color-fg); font-family: var(--font-body);
-      font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.6;
+      position: absolute; bottom: var(--space-5); left: 50%; transform: translateX(-50%);
+      color: var(--color-fg); font: var(--type-small); letter-spacing: var(--track-small);
+      opacity: 0.6;
     }
     @media (max-width: 479px) {
-      .lightbox__nav { font-size: 1.8rem; }
-      .lightbox__close { top: 1rem; right: 1rem; font-size: 1.5rem; }
+      .lightbox__nav { font-size: var(--icon-l); }
+      .lightbox__close { top: var(--space-4); right: var(--space-4); font-size: var(--icon-m); }
     }
     /* ═══════════════════════════════════════════
        MAPLIBRE OVERRIDES
@@ -1996,9 +1997,9 @@
     .maplibregl-ctrl-attrib {
       background: rgba(5,5,5,0.8) !important;
       font-family: var(--font-body) !important;
-      font-size: 8px !important;
-      letter-spacing: 0.04em;
-      padding: 2px 6px !important;
+      font-size: var(--size-label) !important;
+      letter-spacing: var(--track-small);
+      padding: 0 var(--space-2) !important;
     }
     .maplibregl-ctrl-attrib a { color: #555 !important; }
     .maplibregl-canvas { cursor: grab; }
@@ -2015,15 +2016,14 @@
       min-width: 160px;
     }
     .maplibregl-popup-tip { border-top-color: var(--color-border) !important; }
-    .maplibregl-popup-close-button { color: #555 !important; font-size: 14px !important; padding: 4px 7px !important; }
+    .maplibregl-popup-close-button { color: #555 !important; font-size: var(--icon-s) !important; padding: var(--space-1) var(--space-2) !important; }
     .maplibregl-popup-close-button:hover { color: var(--color-accent) !important; background: none !important; }
-    .map-popup-inner { padding: 0.75rem 0.9rem; }
+    .map-popup-inner { padding: var(--space-3) var(--space-4); }
     .map-popup-name {
-      font-family: var(--font-display);
-      font-size: 15px; letter-spacing: 0.1em;
-      color: var(--color-accent); margin-bottom: 4px;
+      font: var(--type-name); letter-spacing: var(--track-name);
+      color: var(--color-accent); margin-bottom: var(--space-1);
     }
-    .map-popup-address { font-size: 9px; color: #555; letter-spacing: 0.05em; line-height: 1.7; }
+    .map-popup-address { font: var(--type-small); letter-spacing: var(--track-small); color: #555; }
 
     /* Scan-line texture — dark mode only */
     [data-theme="dark"] .map-modal__map-wrap::before {
@@ -2055,20 +2055,21 @@
   </style>
   <link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js" defer></script>
+  <link rel="stylesheet" href="css/design.css">
 </head>
 <body>
 
   <!-- ══════════════ NAV — desktop ══════════════ -->
   <nav class="nav" role="navigation" aria-label="Hauptnavigation" data-i18n-aria="nav.aria">
     <a href="#" class="nav__logo">Fudoshin Karate-Do</a>
-    <span class="nav__spy" id="navSpy" aria-hidden="true"></span>
+    <button type="button" class="nav__spy" id="navSpy"></button>
     <ul class="nav__links">
-      <li><a href="#ueber" data-i18n="nav.about">Über uns</a></li>
       <li><a href="#training" data-i18n="nav.schedule">Trainingszeiten</a></li>
       <li><a href="#preise" data-i18n="nav.pricing">Preise</a></li>
+      <li><a href="#ueber" data-i18n="nav.about">Über uns</a></li>
       <li><a href="#team" data-i18n="nav.team">Team</a></li>
       <li><a href="#aktivitaeten" data-i18n="nav.activities">Aktivitäten</a></li>
-      <li><a href="galerie.html">Galerie</a></li>
+      <li><a href="galerie.html" data-i18n="gallery.title">Galerie</a></li>
       <li class="nav__action-sep" aria-hidden="true">·</li>
       <li><a href="#sommercamp" data-i18n="nav.camp">Sommercamp</a></li>
       <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
@@ -2096,18 +2097,18 @@
   <!-- ══════════════ NAV — mobile overlay ══════════════ -->
   <div class="nav__overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation" data-i18n-aria="nav.overlay.aria">
     <button class="nav__close" id="navClose" aria-label="Menü schließen" data-i18n-aria="nav.close.aria">✕</button>
-    <a href="#ueber" data-i18n="nav.about">Über uns</a>
     <a href="#training" data-i18n="nav.schedule">Trainingszeiten</a>
     <a href="#preise" data-i18n="nav.pricing">Preise</a>
+    <a href="#ueber" data-i18n="nav.about">Über uns</a>
     <a href="#team" data-i18n="nav.team">Team</a>
     <a href="#aktivitaeten" data-i18n="nav.activities">Aktivitäten</a>
-    <a href="galerie.html">Galerie</a>
+    <a href="galerie.html" data-i18n="gallery.title">Galerie</a>
     <a href="#sommercamp" data-i18n="nav.camp">Sommercamp</a>
     <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
     <a href="#mitglied" class="nav__cta-overlay" data-i18n="nav.cta">Mitglied werden</a>
     <div class="nav__overlay-footer">
       <span class="nav__overlay-footer-brand" data-i18n-html="nav.overlay.brand">Fudoshin Karate-Do · Wien</span>
-      <span class="nav__overlay-footer-meta" data-i18n="nav.overlay.meta">Shotokan · Seit 2010</span>
+      <span class="nav__overlay-footer-meta" data-i18n="nav.overlay.meta">Shotokan · Seit 2020</span>
     </div>
   </div>
 
@@ -2118,66 +2119,11 @@
       <!-- HERO -->
       <div class="hero">
         <h1>Fudoshin Karate-Do<br>Club Wien</h1>
-        <figure><img src="images/thumb/photo-01.png" data-full="images/full/photo-01.png" alt="Fudoshin Karate" style="width:100%;max-height:60vh;object-fit:cover;margin-bottom:1rem;"></figure>
+        <figure><img src="images/thumb/photo-01.png" data-full="images/full/photo-01.png" alt="Fudoshin Karate" style="width:100%;max-height:60vh;object-fit:cover;margin-bottom:var(--space-4);"></figure>
         <p class="hero__intro" data-i18n="hero.intro">
           Das Wort Fudoshin beschreibt einen Zustand innerer Stille, der nicht erschüttert werden kann. Es ist das Ziel, auf das Karate hinweist — nicht in der Theorie, sondern durch Jahre geduldiger Praxis.
         </p>
       </div>
-
-      <!-- ÜBER DEN VEREIN -->
-      <section class="section" id="ueber">
-        <div class="section_wrapper">
-          <h2 class="reveal" data-i18n="about.title">Über den Verein</h2>
-          <div class="grid reveal-group">
-            <div class="wrapper_text" style="grid-column:1/-1; max-width:48rem;">
-              <h3 class="h3_subtitle" data-i18n="about.concept.title">Fudoshin — 不動心</h3>
-              <p data-i18n-html="about.concept.p1">Fudoshin (不動心) ist ein wichtiger Begriff im Karate und bedeutet wörtlich „unbewegter Geist". Im Karate-Kontext beschreibt Fudōshin einen mentalen Zustand, in dem man ruhig und gefasst bleibt, sich nicht von Angst, Druck oder Emotionen beeinflussen lässt und auch in stressigen Situationen klar und konzentriert handelt.<br><br>Es geht also nicht darum, „gefühllos" zu sein, sondern innerlich stabil zu bleiben, egal ob im Training, im Wettkampf oder im Alltag.<br><br>Einfach gesagt: Fudoshin ist die Fähigkeit, auch unter Druck einen klaren Kopf zu bewahren und kontrolliert zu reagieren.</p>
-            </div>
-            <div class="wrapper_text">
-              <h3 class="h3_subtitle" data-i18n="about.history.title">Geschichte des Vereins</h3>
-              <p data-i18n-html="about.history.p1">Seit 2020 steht Fudoshin für authentisches, traditionelles Shotokan-Karate, kombiniert mit moderner Trainingsmethodik und echter Leidenschaft für die Kampfkunst.<br><br>Ob Kinder, Jugendliche oder Erwachsene – bei uns findet jeder seinen Einstieg und seinen eigenen Weg im Karate.<br><br>Unser Training wird von pädagogisch ausgebildeten Instruktoren sowie erfahrenen Dan-Trägern geleitet, die ihr Wissen mit Kompetenz, Disziplin und Begeisterung weitergeben.<br><br><strong>Mehr als nur Karate:</strong> Wir stärken Körper und Geist, fördern Selbstvertrauen und vermitteln Werte wie Respekt, Durchhaltevermögen und Achtsamkeit.<br><br>Zusätzlich bieten wir Selbstverteidigungskurse für alle Altersgruppen und Geschlechter, praxisnah, effektiv und alltagstauglich.<br><br>Starte jetzt deinen Weg mit uns!</p>
-            </div>
-            <div class="wrapper_text">
-              <h3 class="h3_subtitle" data-i18n="about.values.title">Werte &amp; pädagogischer Ansatz</h3>
-              <p data-i18n-html="about.values.p1">Unser Training basiert auf einem klaren, ehrlichen und nachhaltigen Ansatz. Wir arbeiten geduldig, aber direkt: Techniken werden früh und regelmäßig korrigiert, denn gute Gewohnheiten entstehen leichter, als schlechte zu verlernen.</p>
-              <p data-i18n-html="about.values.p2">Für Kinder, Jugendliche und Erwachsene gelten bei uns die gleichen Grundprinzipien: <strong>Respekt, Fokus und Aufmerksamkeit</strong>. Diese Maßstäbe werden altersgerecht vermittelt, aber niemals aus Bequemlichkeit reduziert.</p>
-              <p data-i18n-html="about.values.p3">Fortschritt messen wir nicht in Gürteln, sondern in Entwicklung – über Monate und Jahre hinweg.</p>
-              <p data-i18n-html="about.values.p4">Karate lehrt, was es verlangt: <strong>Konzentration, Geduld, Achtsamkeit und Selbstbeherrschung</strong>. Gleichzeitig fördern wir <strong>Höflichkeit, Ehrlichkeit und Freude an der Bewegung</strong>. Unser Training stärkt nicht nur die Technik, sondern auch die <strong>Gesundheit</strong> und das innere Gleichgewicht.</p>
-              <p data-i18n-html="about.values.p5">Wir schaffen die Voraussetzungen dafür: ein ernsthaftes Trainingsumfeld, klare Anleitung und beständige Erwartungen. Die Werte entstehen aus der Praxis, nicht umgekehrt.</p>
-            </div>
-            <div class="wrapper_text">
-              <h3 class="h3_subtitle" data-i18n="about.style.title">Welche Stilrichtung?</h3>
-              <p data-i18n-html="about.style.p1">Unser Karate basiert auf der traditionellen <strong>Shotokan-Stilrichtung</strong> – klar, kraftvoll und strukturiert. Charakteristisch sind tiefe Stände, präzise Techniken und eine starke Verbindung von Körper und Geist.</p>
-              <p data-i18n-html="about.style.p2">Bei Fudoshin verstehen wir Shotokan nicht nur als Technik, sondern als langfristigen Weg. Im Zentrum stehen Stabilität, Kontrolle und bewusste Bewegung. Jede Technik wird mit Fokus, Konzentration und sauberer Ausführung trainiert.</p>
-              <p data-i18n-html="about.style.p3">„Fudoshin" bedeutet <em><strong>unerschütterlicher Geist</strong></em>. Dieses Prinzip prägt unser Training: ruhig bleiben unter Druck, klar handeln und sich kontinuierlich weiterentwickeln – auf der Matte und im Alltag.</p>
-              <p data-i18n-html="about.style.p4">So verbinden wir traditionelle Werte mit einem modernen, durchdachten Trainingsansatz.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- FUNAKOSHI RULES -->
-      <!-- GALERIE -->
-      <section class="section" id="fotos">
-        <div class="section_wrapper">
-          <div class="photo-grid reveal-group">
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-01.jpg" data-full="images/fudoshin-karate-do-wien_header-01.jpg" alt="Fudoshin Karate Training 1"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-02.jpg" data-full="images/fudoshin-karate-do-wien_header-02.jpg" alt="Fudoshin Karate Training 2"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-03.jpg" data-full="images/fudoshin-karate-do-wien_header-03.jpg" alt="Fudoshin Karate Training 3"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-04.jpg" data-full="images/fudoshin-karate-do-wien_header-04.jpg" alt="Fudoshin Karate Training 4"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-05.jpg" data-full="images/fudoshin-karate-do-wien_header-05.jpg" alt="Fudoshin Karate Training 5"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-06.jpg" data-full="images/fudoshin-karate-do-wien_header-06.jpg" alt="Fudoshin Karate Training 6"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-07.jpg" data-full="images/fudoshin-karate-do-wien_header-07.jpg" alt="Fudoshin Karate Training 7"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-08.jpg" data-full="images/fudoshin-karate-do-wien_header-08.jpg" alt="Fudoshin Karate Training 8"></div>
-            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-09.jpg" data-full="images/fudoshin-karate-do-wien_header-09.jpg" alt="Fudoshin Karate Training 9"></div>
-            <!-- Easter eggs: hidden from grid, visible in lightbox carousel -->
-            <div class="wrapper_image wrapper_image--hidden"><img src="images/fudoshin-karate-do-wien_header-10.jpg" data-full="images/fudoshin-karate-do-wien_header-10.jpg" alt="Fudoshin Karate 10"></div>
-            <div class="wrapper_image wrapper_image--hidden"><img src="images/fudoshin-karate-do-wien_header-11.jpg" data-full="images/fudoshin-karate-do-wien_header-11.jpg" alt="Fudoshin Karate 11"></div>
-            <div class="wrapper_image wrapper_image--hidden"><img src="images/fudoshin-karate-do-wien_header-12.jpg" data-full="images/fudoshin-karate-do-wien_header-12.jpg" alt="Fudoshin Karate 12"></div>
-          </div>
-          <p class="caption" data-i18n-html="caption.photos"><em>Aktivitaten</em> / Caption Credits<br><span class="text-span">Fotos – Firstname Lastname</span></p>
-        </div>
-      </section>
 
       <!-- TRAININGSZEITEN -->
       <section class="section" id="training">
@@ -2264,6 +2210,61 @@
         </div>
       </section>
 
+      <!-- GALERIE -->
+      <section class="section" id="fotos">
+        <div class="section_wrapper">
+          <div class="photo-grid reveal-group">
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-01.jpg" data-full="images/fudoshin-karate-do-wien_header-01.jpg" alt="Fudoshin Karate Training 1"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-02.jpg" data-full="images/fudoshin-karate-do-wien_header-02.jpg" alt="Fudoshin Karate Training 2"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-03.jpg" data-full="images/fudoshin-karate-do-wien_header-03.jpg" alt="Fudoshin Karate Training 3"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-04.jpg" data-full="images/fudoshin-karate-do-wien_header-04.jpg" alt="Fudoshin Karate Training 4"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-05.jpg" data-full="images/fudoshin-karate-do-wien_header-05.jpg" alt="Fudoshin Karate Training 5"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-06.jpg" data-full="images/fudoshin-karate-do-wien_header-06.jpg" alt="Fudoshin Karate Training 6"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-07.jpg" data-full="images/fudoshin-karate-do-wien_header-07.jpg" alt="Fudoshin Karate Training 7"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-08.jpg" data-full="images/fudoshin-karate-do-wien_header-08.jpg" alt="Fudoshin Karate Training 8"></div>
+            <div class="wrapper_image"><img src="images/fudoshin-karate-do-wien_header-09.jpg" data-full="images/fudoshin-karate-do-wien_header-09.jpg" alt="Fudoshin Karate Training 9"></div>
+            <!-- Easter eggs: hidden from grid, visible in lightbox carousel -->
+            <div class="wrapper_image wrapper_image--hidden"><img src="images/fudoshin-karate-do-wien_header-10.jpg" data-full="images/fudoshin-karate-do-wien_header-10.jpg" alt="Fudoshin Karate 10"></div>
+            <div class="wrapper_image wrapper_image--hidden"><img src="images/fudoshin-karate-do-wien_header-11.jpg" data-full="images/fudoshin-karate-do-wien_header-11.jpg" alt="Fudoshin Karate 11"></div>
+            <div class="wrapper_image wrapper_image--hidden"><img src="images/fudoshin-karate-do-wien_header-12.jpg" data-full="images/fudoshin-karate-do-wien_header-12.jpg" alt="Fudoshin Karate 12"></div>
+          </div>
+          <p class="caption" data-i18n-html="caption.photos"><em>Aktivitaten</em> / Caption Credits<br><span class="text-span">Fotos – Firstname Lastname</span></p>
+        </div>
+      </section>
+
+      <!-- ÜBER DEN VEREIN -->
+      <section class="section" id="ueber">
+        <div class="section_wrapper">
+          <h2 class="reveal" data-i18n="about.title">Über den Verein</h2>
+          <div class="grid reveal-group">
+            <div class="wrapper_text">
+              <h3 class="only-read" data-i18n="about.concept.title">Fudoshin</h3>
+              <p data-i18n-html="about.concept.p1"><span class="name-mark">Fudoshin <span class="kanji" lang="ja">不動心</span></span> ist ein wichtiger Begriff im Karate und bedeutet wörtlich „unbewegter Geist". Im Karate-Kontext beschreibt Fudōshin einen mentalen Zustand, in dem man ruhig und gefasst bleibt, sich nicht von Angst, Druck oder Emotionen beeinflussen lässt und auch in stressigen Situationen klar und konzentriert handelt.<br><br>Es geht also nicht darum, „gefühllos" zu sein, sondern innerlich stabil zu bleiben, egal ob im Training, im Wettkampf oder im Alltag.<br><br>Einfach gesagt: Fudoshin ist die Fähigkeit, auch unter Druck einen klaren Kopf zu bewahren und kontrolliert zu reagieren.</p>
+            </div>
+            <div class="wrapper_text">
+              <h3 class="h3_subtitle" data-i18n="about.history.title">Geschichte des Vereins</h3>
+              <p data-i18n-html="about.history.p1">Seit 2020 steht Fudoshin für authentisches, traditionelles Shotokan-Karate, kombiniert mit moderner Trainingsmethodik und echter Leidenschaft für die Kampfkunst.<br><br>Ob Kinder, Jugendliche oder Erwachsene – bei uns findet jeder seinen Einstieg und seinen eigenen Weg im Karate.<br><br>Unser Training wird von pädagogisch ausgebildeten Instruktoren sowie erfahrenen Dan-Trägern geleitet, die ihr Wissen mit Kompetenz, Disziplin und Begeisterung weitergeben.<br><br><strong>Mehr als nur Karate:</strong> Wir stärken Körper und Geist, fördern Selbstvertrauen und vermitteln Werte wie Respekt, Durchhaltevermögen und Achtsamkeit.<br><br>Zusätzlich bieten wir Selbstverteidigungskurse für alle Altersgruppen und Geschlechter, praxisnah, effektiv und alltagstauglich.<br><br>Starte jetzt deinen Weg mit uns!</p>
+            </div>
+            <div class="wrapper_text">
+              <h3 class="h3_subtitle" data-i18n="about.values.title">Werte &amp; pädagogischer Ansatz</h3>
+              <p data-i18n-html="about.values.p1">Unser Training basiert auf einem klaren, ehrlichen und nachhaltigen Ansatz. Wir arbeiten geduldig, aber direkt: Techniken werden früh und regelmäßig korrigiert, denn gute Gewohnheiten entstehen leichter, als schlechte zu verlernen.</p>
+              <p data-i18n-html="about.values.p2">Für Kinder, Jugendliche und Erwachsene gelten bei uns die gleichen Grundprinzipien: <strong>Respekt, Fokus und Aufmerksamkeit</strong>. Diese Maßstäbe werden altersgerecht vermittelt, aber niemals aus Bequemlichkeit reduziert.</p>
+              <p data-i18n-html="about.values.p3">Fortschritt messen wir nicht in Gürteln, sondern in Entwicklung – über Monate und Jahre hinweg.</p>
+              <p data-i18n-html="about.values.p4">Karate lehrt, was es verlangt: <strong>Konzentration, Geduld, Achtsamkeit und Selbstbeherrschung</strong>. Gleichzeitig fördern wir <strong>Höflichkeit, Ehrlichkeit und Freude an der Bewegung</strong>. Unser Training stärkt nicht nur die Technik, sondern auch die <strong>Gesundheit</strong> und das innere Gleichgewicht.</p>
+              <p data-i18n-html="about.values.p5">Wir schaffen die Voraussetzungen dafür: ein ernsthaftes Trainingsumfeld, klare Anleitung und beständige Erwartungen. Die Werte entstehen aus der Praxis, nicht umgekehrt.</p>
+            </div>
+            <div class="wrapper_text">
+              <h3 class="h3_subtitle" data-i18n="about.style.title">Welche Stilrichtung?</h3>
+              <p data-i18n-html="about.style.p1">Unser Karate basiert auf der traditionellen <strong>Shotokan-Stilrichtung</strong> – klar, kraftvoll und strukturiert. Charakteristisch sind tiefe Stände, präzise Techniken und eine starke Verbindung von Körper und Geist.</p>
+              <p data-i18n-html="about.style.p2">Bei Fudoshin verstehen wir Shotokan nicht nur als Technik, sondern als langfristigen Weg. Im Zentrum stehen Stabilität, Kontrolle und bewusste Bewegung. Jede Technik wird mit Fokus, Konzentration und sauberer Ausführung trainiert.</p>
+              <p data-i18n-html="about.style.p3">„Fudoshin" bedeutet <em><strong>unerschütterlicher Geist</strong></em>. Dieses Prinzip prägt unser Training: ruhig bleiben unter Druck, klar handeln und sich kontinuierlich weiterentwickeln – auf der Matte und im Alltag.</p>
+              <p data-i18n-html="about.style.p4">So verbinden wir traditionelle Werte mit einem modernen, durchdachten Trainingsansatz.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUNAKOSHI RULES -->
       <!-- TEAM -->
       <section class="section" id="team">
         <div class="section_wrapper">
@@ -2274,13 +2275,15 @@
               <img src="images/fudoshin-karate-do-wien_emir-catic.jpg" alt="Emir Catic — Fudoshin Karate-Do Wien">
               <h2 class="heading-4">Emir Catic</h2>
               <p class="heading-3" data-i18n="team.emir.role">Staatlich geprüfter Karate-Instruktor · 3. Dan</p>
-              <p data-i18n-html="team.emir.bio">Emir ist seit 2021 als Karate-Instruktor tätig und ist Träger des 3. Dan-Schwarzgurts. In seinem Training stehen Technik, Disziplin, Respekt und Freude an der Bewegung im Mittelpunkt.<br><br>Beruflich arbeitet er seit mehreren Jahren als Freizeitpädagoge und verfügt über umfangreiche Erfahrung in der Arbeit mit Kindern, Jugendlichen und Gruppen. Diese pädagogische Kompetenz prägt auch seinen Unterricht im Karate.<br><br>Neben dem Shotokan-Karate hat er auch Erfahrung im Ju-Jitsu sowie im Brasilianischen Jiu-Jitsu gesammelt und dadurch sein Verständnis für unterschiedliche Kampfsportarten erweitert.<br><br>Durch regelmäßige Teilnahme an nationalen und internationalen Seminaren bildet er sich kontinuierlich weiter, um sein Wissen und seine Fähigkeiten stetig zu vertiefen.<br><br>Sein Ziel ist es, qualitativ hochwertiges Karate-Training für Kinder, Jugendliche und Erwachsene anzubieten.</p>
+              <p class="team-intro" data-i18n="team.emir.intro">Emir ist seit 2021 als Karate-Instruktor tätig und ist Träger des 3. Dan-Schwarzgurts.</p>
+              <p data-i18n-html="team.emir.bio">In seinem Training stehen Technik, Disziplin, Respekt und Freude an der Bewegung im Mittelpunkt.<br><br>Beruflich arbeitet er seit mehreren Jahren als Freizeitpädagoge und verfügt über umfangreiche Erfahrung in der Arbeit mit Kindern, Jugendlichen und Gruppen. Diese pädagogische Kompetenz prägt auch seinen Unterricht im Karate.<br><br>Neben dem Shotokan-Karate hat er auch Erfahrung im Ju-Jitsu sowie im Brasilianischen Jiu-Jitsu gesammelt und dadurch sein Verständnis für unterschiedliche Kampfsportarten erweitert.<br><br>Durch regelmäßige Teilnahme an nationalen und internationalen Seminaren bildet er sich kontinuierlich weiter, um sein Wissen und seine Fähigkeiten stetig zu vertiefen.<br><br>Sein Ziel ist es, qualitativ hochwertiges Karate-Training für Kinder, Jugendliche und Erwachsene anzubieten.</p>
             </div>
             <div class="team-card">
               <img src="images/fudoshin-karate-do-wien_samir-sijamija-v2.jpg" alt="Samir Sijamija — Fudoshin Karate-Do Wien">
               <h2 class="heading-4">Samir Sijamija</h2>
               <p class="heading-3" data-i18n="team.samir.role">Staatlich geprüfter Karate-Instruktor · 4. Dan</p>
-              <p data-i18n-html="team.samir.bio">Samir trainiert traditionelles Shotokan-Karate seit den 1980er-Jahren und trägt den 4. Dan Schwarzgurt. Seine Karate-Laufbahn begann in Bosnien, wo er bis 1992 intensiv trainierte und an zahlreichen nationalen und internationalen Meisterschaften teilnahm. Neben Karate sammelte er auch Erfahrung im Kickboxen und Judo, wodurch er sein Verständnis für Kampfkunst und Bewegung zusätzlich erweitern konnte.<br><br>Nach seiner Übersiedlung nach Österreich setzte er sein Training fort und begann im Jahr 2000, Karate zu unterrichten. In seinem Dojo legt Samir besonderen Wert auf den Aufbau solider Grundlagen, Disziplin und eine respektvolle Trainingsatmosphäre, unabhängig vom Alter oder Erfahrungsniveau der Schüler.<br><br>Samir ist ausgebildeter Karate-Instruktor (Ausbildung an der Sportakademie Linz) und seit 2000 Trainer bei der Sportunion Döbling. Neben seiner Tätigkeit als Karate-Trainer arbeitet er auch als Pädagoge an einer Schule.<br><br>Seine pädagogische Erfahrung hilft ihm besonders im Umgang mit Kindern und Jugendlichen und prägt seinen Unterrichtsstil, der auf Geduld, Motivation und persönlicher Entwicklung basiert.</p>
+              <p class="team-intro" data-i18n="team.samir.intro">Samir trainiert traditionelles Shotokan-Karate seit den 1980er-Jahren und trägt den 4. Dan Schwarzgurt.</p>
+              <p data-i18n-html="team.samir.bio">Seine Karate-Laufbahn begann in Bosnien, wo er bis 1992 intensiv trainierte und an zahlreichen nationalen und internationalen Meisterschaften teilnahm. Neben Karate sammelte er auch Erfahrung im Kickboxen und Judo, wodurch er sein Verständnis für Kampfkunst und Bewegung zusätzlich erweitern konnte.<br><br>Nach seiner Übersiedlung nach Österreich setzte er sein Training fort und begann im Jahr 2000, Karate zu unterrichten. In seinem Dojo legt Samir besonderen Wert auf den Aufbau solider Grundlagen, Disziplin und eine respektvolle Trainingsatmosphäre, unabhängig vom Alter oder Erfahrungsniveau der Schüler.<br><br>Samir ist ausgebildeter Karate-Instruktor (Ausbildung an der Sportakademie Linz) und seit 2000 Trainer bei der Sportunion Döbling. Neben seiner Tätigkeit als Karate-Trainer arbeitet er auch als Pädagoge an einer Schule.<br><br>Seine pädagogische Erfahrung hilft ihm besonders im Umgang mit Kindern und Jugendlichen und prägt seinen Unterrichtsstil, der auf Geduld, Motivation und persönlicher Entwicklung basiert.</p>
             </div>
           </div>
           <!-- Secondary trainers -->
@@ -2408,26 +2411,20 @@
   <footer class="footer reveal">
     <div class="footer__brand">
       <div class="footer__brand-header">
-        <h2>Fudoshin<br>Karate-Do</h2>
-        <img class="footer__brand-logo" src="images/thumb/photo-01.png" alt="Fudoshin Karate-Do Club Wien" loading="lazy">
+        <h2>Fudoshin Karate-Do</h2>
       </div>
       <p data-i18n="footer.tagline">Shotokan Karate · Wien, Österreich</p>
-      <div class="footer__social">
-        <a href="https://www.facebook.com/groups/2902313330065879/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-      </div>
       <div class="footer__sportunion">
         <img src="images/logo-sportunion.png" alt="Sportunion Wien" class="footer__sportunion-logo">
         <span data-i18n="footer.sportunion">Mitglied der Sportunion Wien</span>
       </div>
     </div>
     <div class="footer__col">
-      <h3 data-i18n="footer.nav.title">Navigation</h3>
+      <h3 data-i18n="footer.contact.title">Kontakt</h3>
       <ul>
-        <li><a href="#ueber" data-i18n="nav.about">Über uns</a></li>
-        <li><a href="#training" data-i18n="nav.schedule">Trainingszeiten</a></li>
-        <li><a href="#preise" data-i18n="nav.pricing">Preise</a></li>
-        <li><a href="#team" data-i18n="nav.team">Team</a></li>
-        <li><a href="#aktivitaeten" data-i18n="nav.activities">Aktivitäten</a></li>
+        <li><a href="mailto:office@fudoshin.at">office@fudoshin.at</a></li>
+        <li><a href="tel:+436801280502">+43 680 1280502</a></li>
+        <li><a href="https://www.facebook.com/groups/2902313330065879/" target="_blank" rel="noopener">Facebook</a></li>
       </ul>
     </div>
     <div class="footer__col">
@@ -2439,18 +2436,18 @@
       </ul>
     </div>
     <div class="footer__col">
-      <h3 data-i18n="footer.contact.title">Kontakt</h3>
+      <h3 data-i18n="footer.nav.title">Navigation</h3>
       <ul>
-        <li><a href="mailto:office@fudoshin.at">office@fudoshin.at</a></li>
-        <li><a href="tel:+436801280502">+43 680 1280502</a></li>
+        <li><a href="#training" data-i18n="nav.schedule">Trainingszeiten</a></li>
+        <li><a href="#preise" data-i18n="nav.pricing">Preise</a></li>
+        <li><a href="#ueber" data-i18n="nav.about">Über uns</a></li>
+        <li><a href="#team" data-i18n="nav.team">Team</a></li>
+        <li><a href="#aktivitaeten" data-i18n="nav.activities">Aktivitäten</a></li>
       </ul>
     </div>
-    <div class="footer__col">
-      <h3 data-i18n="footer.credit.title">Website Design</h3>
-      <ul><li><a href="https://sethweiner.org" target="_blank" rel="noopener">Seth Weiner</a></li></ul>
-    </div>
     <div class="footer__bottom">
-      <span data-i18n="footer.copyright">© 2026 Fudoshin Karate-Do Club Wien</span>
+      <span data-i18n="footer.copyright">© Fudoshin Karate-Do Club Wien</span>
+      <span><span data-i18n="footer.credit.title">Website Design</span>: <a href="https://sethweiner.org" target="_blank" rel="noopener">Seth&nbsp;Weiner</a></span>
       <span data-i18n-html="footer.legal"><a href="#">Impressum</a> · <a href="#">Datenschutz</a></span>
     </div>
   </footer>
@@ -2688,7 +2685,12 @@
         clearTimeout(hideTimer);
         const gr = grid.getBoundingClientRect();
         const ir = item.getBoundingClientRect();
-        const ow = ir.width * 2, oh = ir.height * 2;
+        const ow = Math.min(ir.width * 2, gr.width);
+        oNum.textContent  = item.querySelector('.rules-grid__num').textContent;
+        oText.textContent = item.querySelector('.rules-grid__text').textContent;
+        // Two cells high, or taller when the rule needs the room
+        Object.assign(overlay.style, { display: 'flex', width: ow + 'px', height: 'auto', minHeight: ir.height * 2 + 'px' });
+        const oh = overlay.offsetHeight;
         const left = Math.max(0, Math.min(ir.left - gr.left, gr.width - ow));
         // Open below source row so the whole row stays clickable; fall back above for last rows
         let rawTop = ir.bottom - gr.top;
@@ -2698,12 +2700,8 @@
         const ox = (ir.left - gr.left + ir.width  / 2) - left;
         const oy = (ir.top  - gr.top  + ir.height / 2) - top;
 
-        oNum.textContent  = item.querySelector('.rules-grid__num').textContent;
-        oText.textContent = item.querySelector('.rules-grid__text').textContent;
-
         Object.assign(overlay.style, {
-          display: 'flex', left: left + 'px', top: top + 'px',
-          width: ow + 'px', height: oh + 'px',
+          left: left + 'px', top: top + 'px',
           transformOrigin: ox + 'px ' + oy + 'px'
         });
 
@@ -2888,8 +2886,6 @@
       });
     }
 
-    initCustomSelects();
-
   </script>
 
   <!-- ══════════════ MAP MODAL ══════════════ -->
@@ -2992,15 +2988,15 @@
           <div class="form-grid">
             <div class="form-field">
               <label for="k-name" data-i18n="contact.form.name.label">Name *</label>
-              <input type="text" id="k-name" name="name" placeholder="Vorname Nachname" data-i18n-placeholder="contact.form.name.ph" required="">
+              <input type="text" id="k-name" autocomplete="name" name="name" placeholder="Vorname Nachname" data-i18n-placeholder="contact.form.name.ph" required="">
             </div>
             <div class="form-field">
               <label for="k-email" data-i18n="contact.form.email.label">E-Mail *</label>
-              <input type="email" id="k-email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="contact.form.email.ph" required="">
+              <input type="email" id="k-email" autocomplete="email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="contact.form.email.ph" required="">
             </div>
             <div class="form-field">
               <label for="k-phone" data-i18n="contact.form.phone.label">Telefon</label>
-              <input type="tel" id="k-phone" name="phone" placeholder="+43 ..." data-i18n-placeholder="contact.form.phone.ph">
+              <input type="tel" id="k-phone" autocomplete="tel" name="phone" placeholder="+43 ..." data-i18n-placeholder="contact.form.phone.ph">
             </div>
             <div class="form-field">
               <label for="k-betreff" data-i18n="contact.form.subject.label">Betreff</label>
@@ -3037,7 +3033,7 @@
           <p data-i18n-html="member.alt">Nicht sicher? <a href="#kontakt" style="border-bottom:1px solid var(--color-border);">Schreib uns zuerst</a> oder komm zur kostenlosen Schnupperstunde.</p>
           <div>
             <p class="form-info__detail" data-i18n="member.fee.label">Beitrag ab</p>
-            <p style="font-family:var(--font-display);font-size:2.5rem;line-height:1;"data-i18n-html="member.fee.amount">175€ <span style="font-size:1rem;opacity:0.5;">/ Semester</span></p>
+            <p class="type-heading" data-i18n-html="member.fee.amount">175€ <span class="type-small">/ Semester</span></p>
           </div>
         </div>
         <form class="form-body" name="mitglied" method="POST" action="https://formsubmit.co/ajax/office@fudoshin.at">
@@ -3050,27 +3046,27 @@
             <p class="form-divider" data-i18n="member.form.div1">Persönliche Daten</p>
             <div class="form-field">
               <label for="m-vorname" data-i18n="member.form.firstname.label">Vorname *</label>
-              <input type="text" id="m-vorname" name="vorname" placeholder="Vorname" data-i18n-placeholder="member.form.firstname.ph" required="">
+              <input type="text" id="m-vorname" autocomplete="given-name" name="vorname" placeholder="Vorname" data-i18n-placeholder="member.form.firstname.ph" required="">
             </div>
             <div class="form-field">
               <label for="m-nachname" data-i18n="member.form.lastname.label">Nachname *</label>
-              <input type="text" id="m-nachname" name="nachname" placeholder="Nachname" data-i18n-placeholder="member.form.lastname.ph" required="">
+              <input type="text" id="m-nachname" autocomplete="family-name" name="nachname" placeholder="Nachname" data-i18n-placeholder="member.form.lastname.ph" required="">
             </div>
             <div class="form-field">
               <label for="m-geburt" data-i18n="member.form.dob.label">Geburtsdatum *</label>
-              <input type="date" id="m-geburt" name="geburtsdatum" required="">
+              <input type="date" id="m-geburt" autocomplete="bday" name="geburtsdatum" required="">
             </div>
             <div class="form-field">
               <label for="m-email" data-i18n="member.form.email.label">E-Mail *</label>
-              <input type="email" id="m-email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="member.form.email.ph" required="">
+              <input type="email" id="m-email" autocomplete="email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="member.form.email.ph" required="">
             </div>
             <div class="form-field">
               <label for="m-phone" data-i18n="member.form.phone.label">Telefon *</label>
-              <input type="tel" id="m-phone" name="telefon" placeholder="+43 ..." data-i18n-placeholder="member.form.phone.ph" required="">
+              <input type="tel" id="m-phone" autocomplete="tel" name="telefon" placeholder="+43 ..." data-i18n-placeholder="member.form.phone.ph" required="">
             </div>
-            <div class="form-field form-grid--full">
+            <div class="form-field">
               <label for="m-adresse" data-i18n="member.form.address.label">Adresse</label>
-              <input type="text" id="m-adresse" name="adresse" placeholder="Straße, PLZ, Ort" data-i18n-placeholder="member.form.address.ph">
+              <input type="text" id="m-adresse" autocomplete="street-address" name="adresse" placeholder="Straße, PLZ, Ort" data-i18n-placeholder="member.form.address.ph">
             </div>
             <p class="form-divider" data-i18n="member.form.div2">Training</p>
             <div class="form-field form-grid--full form-field--check">
@@ -3121,73 +3117,55 @@
   <div class="camp-modal" id="campModal" role="dialog" aria-modal="true">
     <div class="camp-modal__panel">
       <div class="camp-modal__header">
-        <div class="camp-modal__title" data-i18n="camp.title">Sommer Camp 2026</div>
+        <div class="camp-modal__title" data-i18n="camp.title">Karate-Sommercamp 2027</div>
         <button class="camp-modal__close" id="campModalClose" aria-label="Schließen" data-i18n-aria="modal.close.aria">&#10005;</button>
       </div>
       <div class="camp-modal__body">
-        <div class="camp-intro">
-          <p data-i18n="camp.intro">Eine Woche voller Karate, Bewegung und Spaß — für Kinder und Jugendliche aller Erfahrungsstufen.</p>
-          <p class="camp-intro__activities" data-i18n="camp.activities">Karate-Training · Spiele · Bewegung · Ausflüge</p>
-        </div>
-
-        <!-- Camp key details — card grid matching schedule pattern -->
-        <div class="camp-details">
-          <div class="camp-details__card">
+        <div class="camp-step camp-info" id="campInfo">
+<div class="camp-intro"><p data-i18n="camp.intro">Eine Woche voller Karate, Bewegung und Spaß — für Kinder und Jugendliche aller Erfahrungsstufen.</p></div>
+<div class="camp-details">
+<div class="camp-details__card is-date">
             <span class="camp-details__label" data-i18n="camp.table.dates.label">Datum</span>
-            <span class="camp-details__value camp-details__value--primary" data-i18n="camp.table.dates.value">6.–10. Juli 2026</span>
+            <span class="camp-details__value camp-details__value--primary" data-i18n="camp.table.dates.value">5.–9. Juli 2027</span>
           </div>
-          <div class="camp-details__card">
+<div class="wrapper_image camp-poster" lang="de"><img src="images/fudoshin-karate-do-wien_sommercamp-2027_flyer-front.jpg" width="1165" height="1654" alt="Flyer Karate-Sommercamp 2027, Vorderseite"></div>
+<div class="camp-details__card is-time">
             <span class="camp-details__label" data-i18n="camp.table.times.label">Uhrzeit</span>
             <span class="camp-details__value camp-details__value--primary" data-i18n="camp.table.times.value">08:00–17:00 Uhr</span>
           </div>
-          <div class="camp-details__card camp-details__card--interactive" id="campLocationCard" data-location="Ernst-Happel-Stadion" data-address="Sektor D, Meiereistraße 7, 1020 Wien" data-lat="48.2087" data-lng="16.4208">
+<div class="camp-details__card is-ages">
+            <span class="camp-details__label" data-i18n="camp.table.ages.label">Alter</span>
+            <span class="camp-details__value" data-i18n="camp.table.ages.value">6–14 Jahre</span>
+          </div>
+<div class="camp-details__card is-place camp-details__card--interactive" id="campLocationCard" data-location="Ernst-Happel-Stadion" data-address="Sektor D, Meiereistraße 7, 1020 Wien" data-lat="48.2087" data-lng="16.4208">
             <span class="camp-details__label" data-i18n="camp.table.location.label">Ort</span>
             <span class="camp-details__value camp-details__value--primary" data-i18n="camp.table.location.value">Ernst-Happel-Stadion / Sektor D</span>
           </div>
-          <div class="camp-details__card">
+<div class="camp-details__card is-cost">
             <span class="camp-details__label" data-i18n="camp.table.cost.label">Kosten</span>
-            <span class="camp-details__value camp-details__value--primary camp-details__value--price" data-i18n="camp.table.cost.value">295 € pro Teilnehmer</span>
+            <span class="camp-details__value camp-details__value--primary" data-i18n="camp.table.cost.value">325 € Komplettpreis</span>
           </div>
-        </div>
-
-        <!-- Secondary info -->
-        <div class="camp-secondary">
-          <div class="camp-secondary__row">
-            <span class="camp-secondary__label" data-i18n="camp.table.ages.label">Alter</span>
-            <span class="camp-secondary__value" data-i18n="camp.table.ages.value">6–14 Jahre</span>
-          </div>
-          <div class="camp-secondary__row">
-            <span class="camp-secondary__label" data-i18n="camp.table.deadline.label">Anmeldeschluss</span>
-            <span class="camp-secondary__value" data-i18n="camp.table.deadline.value">20. Juni 2026</span>
-          </div>
-          <div class="camp-secondary__row">
+</div>
+<button type="button" class="form-submit form-submit--accent camp-go" id="campGo" data-i18n="sticker.cta">Anmelden →</button>
+<div class="camp-parts">
+<details class="camp-part"><summary><span data-i18n="camp.activities.label">Das erwartet euch:</span></summary><div class="camp-part__in"><p class="camp-intro__activities" data-i18n="camp.activities">Karate · Selbstverteidigung · Fallschule · Bewegungsspiele · Kreative Angebote · Ausflüge (Spielplätze, Kino, Museum)</p><div class="camp-secondary__row">
             <span class="camp-secondary__label" data-i18n="camp.table.included.label">Inklusive</span>
-            <span class="camp-secondary__value" data-i18n="camp.table.included.value">Betreuung, Mittagessen &amp; Snacks</span>
-          </div>
-          <div class="camp-secondary__row">
+            <span class="camp-secondary__value" data-i18n="camp.table.included.value">Betreuung, Programm, Ausflüge, warmes Mittagessen, gesunde Jausen, Snacks und Obst</span>
+          </div><div class="camp-secondary__row">
             <span class="camp-secondary__label" data-i18n="camp.table.bring.label">Mitbringen</span>
-            <span class="camp-secondary__value" data-i18n="camp.table.bring.value">Karate Gi oder Sportbekleidung, Hallenturnschuhe und Trinkflasche</span>
-          </div>
-          <div class="camp-secondary__row">
-            <span class="camp-secondary__label" data-i18n="camp.table.payment.label">Zahlung</span>
-            <span class="camp-secondary__value" data-i18n-html="camp.table.payment.value">Überweisung auf IBAN AT81 2011 1843 2757 9400<br>(Erste Sparkasse, Fudoshin Karate-Do Club Wien)</span>
-          </div>
-          <div class="camp-secondary__row camp-secondary__row--note">
-            <span class="camp-secondary__value" data-i18n="camp.table.note.value">Die Teilnahme ist auch für Kinder ohne Karate-Erfahrung möglich und unabhängig von sportlichen Vorkenntnissen.</span>
-          </div>
-        </div>
-
-        <!-- Photo gallery -->
-        <div class="camp-modal__gallery">
-          <img src="images/fudoshin-karate-do-wien_camp-01.jpg" alt="Fudoshin Sommer Camp">
-          <img src="images/fudoshin-karate-do-wien_camp-02.jpg" alt="Fudoshin Sommer Camp">
-          <img src="images/fudoshin-karate-do-wien_camp-03.jpg" alt="Fudoshin Sommer Camp">
-          <img src="images/fudoshin-karate-do-wien_camp-04.jpg" alt="Fudoshin Sommer Camp">
-          <img src="images/fudoshin-karate-do-wien_camp-05.jpg" alt="Fudoshin Sommer Camp">
-          <img src="images/fudoshin-karate-do-wien_camp-06.jpg" alt="Fudoshin Sommer Camp">
-        </div>
-
-        <!-- Registration form -->
+            <span class="camp-secondary__value" data-i18n="camp.table.bring.value">Trinkflasche, Sonnenschutz und Kopfbedeckung</span>
+          </div><div class="camp-modal__gallery"><img src="images/fudoshin-karate-do-wien_camp-04.jpg" alt="Fudoshin Sommer Camp"><img src="images/fudoshin-karate-do-wien_camp-05.jpg" alt="Fudoshin Sommer Camp"><img src="images/fudoshin-karate-do-wien_camp-06.jpg" alt="Fudoshin Sommer Camp"></div></div></details>
+<details class="camp-part"><summary><span data-i18n="camp.table.note.label">Hinweis</span></summary><div class="camp-part__in"><div class="camp-secondary__row camp-secondary__row--note">
+            <span class="camp-secondary__value" data-i18n="camp.table.note.value">Keine Karate-Vorkenntnisse notwendig. Die Teilnehmerzahl ist begrenzt. Die Abholzeiten werden am ersten Tag mit den Erziehungsberechtigten vereinbart. Handys und Mobilgeräte dürfen während der Betreuungszeit nicht benutzt werden.</span>
+          </div></div></details>
+<details class="camp-part"><summary><span data-i18n="camp.table.contact.label">Kontakt</span></summary><div class="camp-part__in"><div class="camp-secondary__row">
+            <span class="camp-secondary__value"><a href="tel:+436769684658">+43 676 968 46 58</a><br><a href="tel:+436801280502">+43 680 128 05 02</a><br><a href="mailto:office@fudoshin.at">office@fudoshin.at</a></span>
+          </div></div></details>
+</div>
+</div>
+<div class="camp-step camp-form" id="campForm" tabindex="-1" hidden>
+<button type="button" class="camp-back" id="campBack" data-i18n="camp.back">Zurück</button>
+<!-- Registration form -->
         <form class="form-body" name="sommercamp" method="POST" action="https://formsubmit.co/ajax/office@fudoshin.at">
           <input type="hidden" name="_subject" value="Fudoshin Karate — Sommercamp-Anmeldung">
           <input type="hidden" name="_template" value="table">
@@ -3198,66 +3176,73 @@
             <p class="form-divider" data-i18n="camp.form.div1">Teilnehmer</p>
             <div class="form-field">
               <label for="sc-vorname" data-i18n="camp.form.firstname.label">Vorname des Kindes *</label>
-              <input type="text" id="sc-vorname" name="vorname" placeholder="Vorname" data-i18n-placeholder="camp.form.firstname.ph" required="">
+              <input type="text" id="sc-vorname" autocomplete="off" name="vorname" placeholder="Vorname" data-i18n-placeholder="camp.form.firstname.ph" required="">
             </div>
             <div class="form-field">
               <label for="sc-nachname" data-i18n="camp.form.lastname.label">Nachname *</label>
-              <input type="text" id="sc-nachname" name="nachname" placeholder="Nachname" data-i18n-placeholder="camp.form.lastname.ph" required="">
+              <input type="text" id="sc-nachname" autocomplete="off" name="nachname" placeholder="Nachname" data-i18n-placeholder="camp.form.lastname.ph" required="">
             </div>
             <div class="form-field">
               <label for="sc-geburt" data-i18n="camp.form.dob.label">Geburtsdatum *</label>
-              <input type="date" id="sc-geburt" name="geburtsdatum" required="">
+              <input type="date" id="sc-geburt" autocomplete="off" name="geburtsdatum" required="">
+            </div>
+            <div class="form-field">
+              <label for="sc-ernaehrung" data-i18n="camp.form.food.label">Ernährung</label>
+              <select id="sc-ernaehrung" data-i18n-options="camp.form.food" name="ernaehrung">
+                <option value="" disabled="" selected="">Bitte wählen</option>
+                <option value="Mischkost">Mischkost</option>
+                <option value="Vegetarisch">Vegetarisch</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Sonstiges">Sonstiges</option>
+              </select>
             </div>
             <div class="form-field">
               <label for="sc-email" data-i18n="camp.form.email.label">E-Mail (Eltern) *</label>
-              <input type="email" id="sc-email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="camp.form.email.ph" required="">
+              <input type="email" id="sc-email" autocomplete="email" name="email" placeholder="name@beispiel.at" data-i18n-placeholder="camp.form.email.ph" required="">
             </div>
             <div class="form-field">
               <label for="sc-phone" data-i18n="camp.form.phone.label">Telefon (Eltern) *</label>
-              <input type="tel" id="sc-phone" name="telefon" placeholder="+43 ..." data-i18n-placeholder="camp.form.phone.ph" required="">
+              <input type="tel" id="sc-phone" autocomplete="tel" name="telefon" placeholder="+43 ..." data-i18n-placeholder="camp.form.phone.ph" required="">
             </div>
-            <p class="form-divider" data-i18n="camp.form.div2">Training</p>
-            <div class="form-field">
-              <label for="sc-erfahrung" data-i18n="camp.form.exp.label">Karate-Erfahrung</label>
-              <select id="sc-erfahrung" data-i18n-options="camp.form.exp" name="erfahrung">
-                <option value="" disabled="" selected="">Bitte wählen</option>
-                <option value="Keine Erfahrung">Keine Erfahrung</option>
-                <option value="Anfänger (unter 1 Jahr)">Anfänger (unter 1 Jahr)</option>
-                <option value="Fortgeschritten (1–3 Jahre)">Fortgeschritten (1–3 Jahre)</option>
-                <option value="Erfahren (über 3 Jahre)">Erfahren (über 3 Jahre)</option>
-              </select>
-            </div>
-            <div class="form-field form-grid--full form-field--check">
-              <div class="check-group">
-                <label class="check-item" data-i18n-after="camp.form.gi"><input type="checkbox" name="eigener-gi" value="ja"> Eigenen Gi (Karateanzug) vorhanden</label>
-              </div>
-            </div>
-            <p class="form-divider" data-i18n="camp.form.div3">Sonstiges</p>
             <div class="form-field form-grid--full">
               <label for="sc-nachricht" data-i18n="camp.form.notes.label">Anmerkungen</label>
-              <textarea id="sc-nachricht" name="anmerkungen" placeholder="Allergien, gesundheitliche Hinweise, Fragen, etc." data-i18n-placeholder="camp.form.notes.ph"></textarea>
+              <textarea id="sc-nachricht" name="anmerkungen" placeholder="Sonstige Ernährung, Allergien, gesundheitliche Hinweise, Fragen, etc." data-i18n-placeholder="camp.form.notes.ph"></textarea>
             </div>
+            <p class="form-divider" data-i18n="camp.form.photo.title">Fotoerlaubnis (freiwillig)</p>
             <div class="form-field form-grid--full form-field--check">
               <div class="check-group">
-                <label class="check-item" data-i18n-after="camp.form.terms"><input type="checkbox" name="bedingungen" value="ja" required=""> Ich bestätige die Anmeldung und überweise die Teilnahmegebühr von 295 € auf das angegebene Konto.</label>
+                <label class="check-item" data-i18n-after="camp.form.photo.doc"><input type="checkbox" name="foto-dokumentation" value="ja"> Fotoaufnahmen meines Kindes zur Dokumentation des Camps</label>
+                <label class="check-item" data-i18n-after="camp.form.photo.web"><input type="checkbox" name="foto-website" value="ja"> Veröffentlichung auf www.fudoshin.at</label>
+                <label class="check-item" data-i18n-after="camp.form.photo.social"><input type="checkbox" name="foto-social-media" value="ja"> Veröffentlichung auf öffentlichen Vereins-Social-Media-Kanälen</label>
+              </div>
+              <p class="type-small" data-i18n="camp.form.photo.note">Die Fotoeinwilligungen sind freiwillig und unabhängig von der Teilnahme. Sie können jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen werden. Bei fehlender Auswahl gilt keine Einwilligung. Veröffentlichte Bilder können von Dritten weiterverbreitet werden.</p>
+            </div>
+            <div class="camp-secondary__row camp-pay form-grid--full">
+            <span class="camp-secondary__label" data-i18n="camp.table.payment.label">Zahlung</span>
+            <span class="camp-secondary__value" data-i18n-html="camp.table.payment.value">Überweisung auf IBAN AT81 2011 1843 2757 9400<br>(Erste Sparkasse, Fudoshin Karate-Do Club Wien)</span>
+          </div>
+            <div class="form-field form-grid--full form-field--check">
+              <div class="check-group">
+                <label class="check-item" data-i18n-after="camp.form.terms"><input type="checkbox" name="bedingungen" value="ja" required=""> Ich bestätige die Anmeldung und überweise die Teilnahmegebühr von 325 € auf das angegebene Konto.</label>
               </div>
             </div>
           </div>
           <button type="submit" class="form-submit form-submit--accent" data-i18n="camp.form.submit">Anmeldung absenden →</button>
         </form>
+</div>
       </div>
     </div>
   </div>
 
   <!-- ══════════════ STICKER ══════════════ -->
 
-  <div class="sticker" id="the-sticker" data-shape="sharp" data-align="left" data-tooltip="Sommer Camp 2026">
-    <button class="sticker__close" id="sticker-close" aria-label="Schließen">✕</button>
+  <div class="sticker is-pill is-titled" id="the-sticker" data-shape="sharp" data-align="left" data-tooltip="Sommer Camp 2026">
     <div class="sticker__body">
+    <button class="sticker__close" id="sticker-close" aria-label="Schließen" data-i18n-aria="modal.close.aria">✕</button>
       <span class="sticker__label" data-i18n="sticker.label">Sommer 2026</span>
       <div class="sticker__headline" data-i18n-html="sticker.headline">Sommer-<br>Camp</div>
       <div class="sticker__detail" data-i18n-html="sticker.detail">6 — 10 Juni<br>Kinder &amp; Jugendliche</div>
-      <a href="#sommercamp" class="sticker__cta" id="sticker-cta" data-i18n="sticker.cta">Anmelden →</a>
+      <a href="#sommercamp" class="sticker__cta" id="sticker-cta" data-i18n="camp.more">Mehr Infos →</a>
     </div>
     <button class="sticker__tab" id="sticker-tab">
       <span class="sticker__tab-text" data-i18n="sticker.tab">Sommer Camp 2026</span>
@@ -3285,6 +3270,7 @@
     // ── STICKER collapse + scroll-driven pill morph ─────────────────
     (function() {
       const sticker  = document.getElementById('the-sticker');
+      if (!sticker) return;   // switched off in content/sticker.yml
       const tab      = document.getElementById('sticker-tab');
       const closeBtn = document.getElementById('sticker-close');
       let userCollapsed = false;
@@ -3358,7 +3344,6 @@
         });
       }
 
-      window.addEventListener('scroll', onScroll, { passive: true });
     })();
 
     // ── MAP MODAL (MapLibre) ──────────────────────────────────────────
@@ -3410,7 +3395,7 @@
       el.className = 'map-marker-wrap';
       el.innerHTML = '<div class="map-marker-ring"></div><div class="map-marker-ring"></div><div class="map-marker-dot"></div>';
 
-      mlPopup = new maplibregl.Popup({ offset: 18, closeButton: true, maxWidth: '220px' })
+      mlPopup = new maplibregl.Popup({ offset: 18, closeButton: false, maxWidth: '220px' })
         .setHTML('<div class="map-popup-inner"><div class="map-popup-name">' + name + '</div><div class="map-popup-address">' + address + '</div></div>');
 
       mlMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
@@ -3533,9 +3518,6 @@
     });
 
     // Initialise custom selects inside modals (parsed after the first init run)
-    initCustomSelects(document.getElementById('contactModal'));
-    initCustomSelects(document.getElementById('memberModal'));
-    initCustomSelects(document.getElementById('campModal'));
 
     // ── CONTACT MODAL ─────────────────────────────────────────────
     const contactModal = document.getElementById('contactModal');
@@ -3633,8 +3615,10 @@
       const lightbox  = document.getElementById('lightbox');
       const lbImg     = document.getElementById('lightboxImg');
       const lbCounter = document.getElementById('lightboxCounter');
-      const images    = Array.from(document.querySelectorAll('.photo-grid .wrapper_image img'));
-      let currentIdx  = 0;
+      const photos    = Array.from(document.querySelectorAll('.photo-grid .wrapper_image img'));
+      let images = photos, currentIdx = 0;
+      window.showPictures = (list, i) => { images = list; openLightbox(i); };
+      window.pictureAt = d => images[(currentIdx + d + images.length) % images.length];
 
       // ── Preload all full-size images ──
       var preloaded = false;
@@ -3685,8 +3669,8 @@
         lbCounter.textContent = (currentIdx + 1) + ' / ' + images.length;
       }
 
-      images.forEach(function(img, i) {
-        img.closest('.wrapper_image').addEventListener('click', function() { openLightbox(i); });
+      photos.forEach(function(img, i) {
+        img.closest('.wrapper_image').addEventListener('click', function() { images = photos; openLightbox(i); });
       });
 
       document.getElementById('lightboxClose').addEventListener('click', function(e) { e.stopPropagation(); closeLightbox(); });
@@ -3746,39 +3730,41 @@
     // ── FORM SUBMISSION (Formsubmit.co + Google Sheets) ─────────────
     var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyqPYHlYH1dbuH7IdE3DHy77gTjl7d2r0lB8t6I9fZkMrsDnC5Yorh-vv8KIAdL9DGH/exec';
     document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function(form) {
+      form.addEventListener('input', function() { var m = form.querySelector('.form-msg'); if (m) m.remove(); });
       form.addEventListener('submit', function(e) {
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]');
         var prev = btn.textContent;
         btn.disabled = true;
-        btn.textContent = 'Sending…';
+        var say = function(k) { return (translations[document.documentElement.lang] || translations.de)[k]; };
+        btn.textContent = say('form.sending');
         var old = form.querySelector('.form-msg');
         if (old) old.remove();
         // Collect form data as object for Google Sheets
         var fd = new FormData(form);
         var obj = { _formName: form.getAttribute('name') || 'kontakt' };
         fd.forEach(function(v, k) { if (k.charAt(0) !== '_' && k !== 'Open Spreadsheet') obj[k] = v; });
-        // Send to both endpoints in parallel
+        // The email first; the spreadsheet row only once the email went through, so a retry never adds a child twice
         var emailReq = fetch(form.action, {
           method: 'POST', body: fd, headers: { 'Accept': 'application/json' }
         }).then(function(r) { return r.json(); });
-        var sheetReq = fetch(SHEETS_URL, {
-          method: 'POST', mode: 'no-cors', body: JSON.stringify(obj),
-          headers: { 'Content-Type': 'text/plain' }
-        }).catch(function() { return { result: 'ok' }; }); // sheet failure is non-blocking
         emailReq.then(function(data) {
-          if (data.success) {
+          if (String(data.success) === 'true') {
+            fetch(SHEETS_URL, {
+              method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(obj),
+              headers: { 'Content-Type': 'text/plain' }
+            }).catch(function() {}); // the email has arrived: a spreadsheet failure is not the parent's problem
             var msg = document.createElement('div');
             msg.className = 'form-msg form-msg--ok';
             var formName = form.getAttribute('name');
             if (formName === 'kontakt') {
-              msg.textContent = 'Nachricht gesendet! Wir melden uns in Kürze.';
+              msg.textContent = say('form.ok.contact');
             } else if (formName === 'sommercamp') {
-              msg.textContent = 'Anmeldung erhalten! Wir bestätigen Ihre Camp-Anmeldung in Kürze.';
+              msg.textContent = say('form.ok.camp');
             } else {
-              msg.textContent = 'Anmeldung erhalten! Wir kontaktieren Sie in Kürze.';
+              msg.textContent = say('form.ok.member');
             }
-            form.appendChild(msg);
+            msg.setAttribute('role', 'status'); msg.tabIndex = -1; form.appendChild(msg); msg.focus();
             form.reset();
           } else {
             throw new Error(data.message || 'Submission failed');
@@ -3786,8 +3772,8 @@
         }).catch(function(err) {
           var msg = document.createElement('div');
           msg.className = 'form-msg form-msg--err';
-          msg.textContent = 'Something went wrong. Please try again or email us directly.';
-          form.appendChild(msg);
+          msg.textContent = say('form.error');
+          msg.setAttribute('role', 'alert'); msg.tabIndex = -1; form.appendChild(msg); msg.focus();
         }).finally(function() {
           btn.disabled = false;
           btn.textContent = prev;
@@ -3801,4 +3787,5 @@
 
   <script>requestAnimationFrame(() => document.body.classList.add('is-loaded'));</script>
 
+  <script src="js/design.js"></script>
 </body></html>

@@ -1,0 +1,49 @@
+# The gallery page. Bar, menu, windows and footer come from index_template.html
+title: Galerie — Fudoshin Karate-Do Club Wien
+description: Fotos aus dem Training, Prüfungen und Veranstaltungen des Fudoshin Karate-Do Club Wien.
+url: https://fudoshin.at/galerie.html
+groups:
+- title: Training
+  photos:
+  - src: images/gallery/fudoshin-karate-do-wien_kata-line-wide.jpg
+    alt: Kata-Training in der Gruppe — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_kata-row-wide.jpg
+    alt: Zenkutsu-dachi Reihe — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_instructor-leading.jpg
+    alt: Trainer leitet das Training — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_group-kumite.jpg
+    alt: Kumite-Übung in der Gruppe — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_group-technique.jpg
+    alt: Techniktraining — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_kumite-sparring.jpg
+    alt: Kumite-Sparring — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_kick-portrait.jpg
+    alt: Mae-geri Übung — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_kick-line-portrait.jpg
+    alt: Kick-Übung an der Bank — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_group-kick-line.jpg
+    alt: Kick-Reihe im Training — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_seiza-meditation.jpg
+    alt: Seiza-Meditation im Dojo — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_training-walk.jpg
+    alt: Training im Dojo — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_kata-line-close.jpg
+    alt: Kata-Training Nahaufnahme — Fudoshin Karate-Do Wien
+- title: Gürtelprüfung 2025
+  photos:
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-hall-overview.jpg
+    alt: Gürtelprüfung Übersicht — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-kids-kata.jpg
+    alt: Kinder bei der Kata-Prüfung — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-kata-line.jpg
+    alt: Kata-Reihe bei der Prüfung — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-kids-wide.jpg
+    alt: Kinder-Prüfung Gruppenaufnahme — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-solo-kid.jpg
+    alt: Einzelprüfung Kind — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-certificate.jpg
+    alt: Urkundenverleihung — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-group-celebration.jpg
+    alt: Gruppenfeier nach der Prüfung — Fudoshin Karate-Do Wien
+  - src: images/gallery/fudoshin-karate-do-wien_prufung-trainers-kids.jpg
+    alt: Trainer feiern mit Kindern — Fudoshin Karate-Do Wien

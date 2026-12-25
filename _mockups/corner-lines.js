@@ -1,0 +1,300 @@
+// What the stylesheet cannot do: one way of scrolling, cards and photos for the keyboard, focus in windows
+(() => {
+  const $$ = (q, r = document) => [...r.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ── Windows lock the page without moving it (the stylesheet keeps the scrollbar's space) ──
+  _scrollLock.lock = function () { if (this._count++ === 0) document.documentElement.classList.add('no-scroll'); };
+  _scrollLock.unlock = function () { if (--this._count > 0) return; this._count = 0; document.documentElement.classList.remove('no-scroll'); };
+
+  // ── Scrolling: slow start, long soft landing; further away takes longer, never more than two seconds ──
+  let run = 0;
+  const stop = () => { run++; };
+  window.glide = top => {
+    const from = scrollY, to = Math.max(0, Math.min(top, document.documentElement.scrollHeight - innerHeight)), way = Math.abs(to - from), me = ++run;
+    if (calm.matches || way < 2) return scrollTo({ top: to, behavior: 'instant' });
+    const time = Math.min(2000, 1100 + way / 6); let t0;
+    const step = t => {
+      if (me !== run) return; t0 ??= t; const p = Math.min(1, (t - t0) / time), e = p * p * p * (p * (6 * p - 15) + 10);
+      scrollTo({ top: from + (to - from) * e, behavior: 'instant' }); if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, stop, { passive: true, capture: true }));   // the reader's own hand wins
+  window.placeOf = el => el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop || 0);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.nav__logo, a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    const id = a.getAttribute('href') || '#', logo = a.matches('.nav__logo'); if (logo && id !== '#') return e.stopImmediatePropagation();   // on the gallery the name leads home
+    if (!logo && (id === '#' || ['#kontakt', '#mitglied', '#sommercamp'].includes(id))) return;
+    const to = logo ? null : document.querySelector(id); if (!logo && !to) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (a.closest('.nav__overlay')) document.getElementById('navClose').click();
+    glide(logo ? 0 : placeOf(to));
+  }, true);
+
+  // ── Everything that can be clicked can be reached ──
+  const act = (el, on, label) => {
+    el.tabIndex = 0; el.setAttribute('role', 'button'); if (label) el.setAttribute('aria-label', label);
+    el.addEventListener('keydown', e => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); on.click(); } });
+  };
+  // A heading that opens something stays a heading and gets a button inside; the translation moves in with it
+  const knob = h => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'knob';
+    if (h.dataset.i18n) { b.dataset.i18n = h.dataset.i18n; h.removeAttribute('data-i18n'); }
+    b.append(...h.childNodes); h.append(b); return b;
+  };
+  const opens = (card, head, body, cls) => {
+    if (!body) return; if (/^H/.test(head.tagName)) head = knob(head); else act(head, card);
+    const show = () => { head.setAttribute('aria-expanded', card.classList.contains(cls)); body.style.setProperty('--full', body.scrollHeight + 'px'); };
+    new MutationObserver(show).observe(card, { attributeFilter: ['class'] }); show();
+    addEventListener('resize', show); new MutationObserver(show).observe(document.documentElement, { attributeFilter: ['lang'] });   // another language is another length
+  };
+  $$('.aktivitaet-card').forEach(c => opens(c, c.querySelector('h2'), c.querySelector('.aktivitaet-card__desc'), 'is-open'));
+  $$('.team-card--small[data-expandable]').forEach(c => opens(c, c.querySelector('.team-small__name'), c.querySelector('.team-small__bio'), 'is-expanded'));
+  $$('.photo-grid .wrapper_image').forEach(p => act(p, p, p.querySelector('img').alt));
+  $$('.schedule-card__location, #campLocationCard').forEach(l => act(l, l));
+
+  // New words for the sketch (TR and BS to be read by the club); a heading that unfolds needs no colon
+  Object.entries({ de: 'Zurück', en: 'Back', tr: 'Geri', bs: 'Nazad' }).forEach(([l, t]) => { translations[l]['camp.back'] = t; translations[l]['camp.activities.label'] = translations[l]['camp.activities.label'].replace(/:$/, ''); });
+  Object.entries({
+    de: ['Galerie', 'Training', 'Gürtelprüfung 2025', 'Alle Fotos ansehen →'], en: ['Gallery', 'Training', 'Belt exam 2025', 'View all photos →'],
+    tr: ['Galeri', 'Antrenman', 'Kuşak sınavı 2025', 'Tüm fotoğrafları gör →'], bs: ['Galerija', 'Trening', 'Polaganje za pojas 2025', 'Pogledaj sve fotografije →']
+  }).forEach(([l, w]) => ['title', 'g1', 'g2', 'link'].forEach((k, i) => { translations[l]['gallery.' + k] = w[i]; }));
+  if (document.querySelector('.hero--page')) {   // the browser tab says "Galerie", in every language
+    const tab = () => { document.title = translations[document.documentElement.lang || 'de']['gallery.title'] + ' — Fudoshin Karate-Do Club Wien'; };
+    tab(); new MutationObserver(tab).observe(document.documentElement, { attributeFilter: ['lang'] });
+  }
+  Object.entries({ de: 'Mehr Infos →', en: 'More info →', tr: 'Bilgi al →', bs: 'Saznaj više →' }).forEach(([l, t]) => { translations[l]['camp.more'] = t; });
+  $$('[data-i18n="camp.more"], [data-i18n^="gallery."], [data-i18n="camp.activities.label"], [data-i18n="camp.back"]').forEach(e => { e.textContent = (translations[document.documentElement.lang] || translations.de)[e.dataset.i18n]; });
+
+  for (const l in translations) { const t = translations[l]; t['about.concept.title'] = 'Fudoshin'; t['about.concept.p1'] = t['about.concept.p1'].replace('Fudoshin (不動心)', '<span class="name-mark">Fudoshin <span class="kanji" lang="ja">不動心</span></span>'); }
+  $$('[data-i18n="about.concept.title"], [data-i18n-html="about.concept.p1"]').forEach(e => { e.innerHTML = (translations[document.documentElement.lang] || translations.de)[e.dataset.i18n || e.dataset.i18nHtml]; });
+
+  // ── Arrows after words are drawn, not typed: the words stay as written, the character makes room for the sign ──
+  const typed = /\s*(→|↗)\s*$/;
+  for (const l in translations) for (const k in translations[l]) if (typeof translations[l][k] === 'string') translations[l][k] = translations[l][k].replace(typed, '').replace(/\bAT\d\d(?: \d{4})+/, i => i.replace(/ /g, '\u00a0'));   // an account number stays in one piece
+  $$('.camp-secondary__value[data-i18n-html]').forEach(e => { e.innerHTML = e.innerHTML.replace(/\bAT\d\d(?: \d{4})+/, i => i.replace(/ /g, '\u00a0')); });
+  $$('a, button').forEach(e => { const m = !e.children.length && e.textContent.match(typed); if (m) { e.textContent = e.textContent.replace(typed, ''); e.classList.add(m[1] === '→' ? 'goes' : 'goes-out'); } });
+  const route = document.getElementById('mapDirectionsBtn'); route.querySelector('svg').remove(); route.classList.add('goes-out');
+
+  // ── Phones: a heading with an arrow opens what is below it. No arrow: everything is already there ──
+  const small = matchMedia('(max-width: 768px)'), folds = [];
+  const fold = (h, parts, open) => {
+    if (!h || !parts.length) return;
+    const b = knob(h), box = document.createElement('div'), inn = document.createElement('div'); let wait;
+    h.classList.add('fold-head'); box.className = 'fold'; inn.className = 'fold__in'; parts[0].before(box); box.append(inn); inn.append(...parts); inn.id = 'f-' + folds.length; b.setAttribute('aria-controls', inn.id);
+    const set = (on, now) => {
+      open = on; clearTimeout(wait); const fits = !small.matches;
+      if (on || fits) inn.removeAttribute('hidden'); else wait = setTimeout(() => inn.setAttribute('hidden', 'until-found'), now ? 0 : 560);   // closed, but the browser's search still finds it
+      if (!now) box.offsetHeight;
+      box.classList.toggle('is-open', on); h.classList.toggle('is-open', on);
+      b.tabIndex = fits ? -1 : 0; fits ? b.removeAttribute('aria-expanded') : b.setAttribute('aria-expanded', on);
+    };
+    b.addEventListener('click', () => small.matches && set(!open)); inn.addEventListener('beforematch', () => set(true, true));
+    folds.push(() => set(open, true)); set(!!open, true);
+  };
+  $$('#ueber .wrapper_text').slice(1).forEach(t => fold(t.querySelector('h3'), $$(':scope > p', t), false));   // the first text is always there
+  $$('.team-grid > .team-card').forEach(t => fold(t.querySelector('h2'), $$(':scope > p:not(.heading-3)', t), false));
+  small.addEventListener('change', () => folds.forEach(f => f()));
+
+  // The 20 rules: four, then "05–20" opens the others. Numbers need no translation
+  const rules = document.querySelector('.rules-grid'), tiles = rules ? $$('.rules-grid__item', rules) : [], more = document.createElement('button');
+  if (rules) {
+  more.type = 'button'; more.className = 'fold-knob'; more.textContent = '05–20'; more.setAttribute('aria-expanded', false); tiles[3].after(more);
+  more.addEventListener('click', () => {
+    const on = rules.classList.toggle('is-open'); more.setAttribute('aria-expanded', on);
+    if (on && !calm.matches) tiles.slice(4).forEach((t, i) => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: Math.min(i, 6) * 40, fill: 'backwards', easing: 'cubic-bezier(.4,0,.2,1)' }));
+  });
+  }
+
+  // A clicked rule opens over a block of tiles, three across and two down (two by two on phones), uncovered from its own tile.
+  // Nothing around it moves. Blocks keep to pairs of rows, so they never cover the title or the "05–20" line
+  if (rules) {
+    const open = document.createElement('div'); let from = null, run = null;
+    Object.assign(open, { className: 'rule-open', id: 'ruleOpen', hidden: true, tabIndex: -1 }); open.setAttribute('role', 'group'); open.setAttribute('aria-labelledby', 'ruleText');
+    open.innerHTML = '<span class="rules-grid__num"></span><p class="rule-open__text" id="ruleText"></p><button type="button" class="legal-modal__close rule-open__close" data-i18n-aria="modal.close.aria"></button>';
+    rules.append(open);
+    const [num, text, shut] = open.children;
+    const place = () => {
+      const seen = tiles.filter(t => t.offsetParent), uniq = k => [...new Set(seen.map(t => t[k]))].sort((a, b) => a - b), xs = uniq('offsetLeft'), ys = uniq('offsetTop');
+      const row = ys.indexOf(from.offsetTop), r = Math.max(0, Math.min(row - row % 2, ys.length - 2)), wide = Math.min(3, xs.length), two = [ys[r], ys[r + 1] ?? ys[r]];
+      const first = Math.max(...two.map(y => Math.min(...seen.filter(t => t.offsetTop === y).map(t => xs.indexOf(t.offsetLeft)))));
+      const c = Math.max(first, Math.min(xs.indexOf(from.offsetLeft), xs.length - wide)), x = xs[c], y = two[0], w = xs[c + wide - 1] + from.offsetWidth - x, h = two[1] + from.offsetHeight - y;
+      Object.assign(open.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+      tiles.forEach(t => { t.inert = t.offsetParent && t.offsetLeft >= x - 1 && t.offsetLeft < x + w && t.offsetTop >= y - 1 && t.offsetTop < y + h; });
+      const l = from.offsetLeft - x, u = from.offsetTop - y;
+      return `inset(${u}px ${w - l - from.offsetWidth}px ${h - u - from.offsetHeight}px ${l}px)`;
+    };
+    const move = (a, b, ms) => { run?.cancel(); return run = open.animate([{ clipPath: a }, { clipPath: b }], { duration: calm.matches ? 1 : ms, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }); };
+    const close = back => {
+      if (open.hidden || !from) return; const tile = from, small = place(); from = null;
+      tiles.forEach(t => { t.inert = false; t.setAttribute('aria-expanded', false); }); if (back) tile.focus({ preventScroll: true });
+      const end = () => { open.hidden = true; run.cancel(); run = null; }; move('inset(0)', small, 420).onfinish = end; run.effect.updateTiming({ fill: 'both' });
+    };
+    const show = tile => {
+      from = tile; open.hidden = false; num.textContent = tile.querySelector('.rules-grid__num').textContent;
+      const say = tile.querySelector('.rules-grid__text'); text.dataset.i18n = say.dataset.i18n; text.innerHTML = say.innerHTML;
+      open.querySelector('.move')?.remove(); const fig = tile.querySelector('.move').cloneNode(true); text.after(fig);
+      tiles.forEach(t => t.setAttribute('aria-expanded', t === tile)); shut.setAttribute('aria-label', document.getElementById('legalModalClose').getAttribute('aria-label'));
+      move(place(), 'inset(0)', 520); open.focus({ preventScroll: true });
+      const b = open.getBoundingClientRect(), bar = 80; if (b.top < bar || b.bottom > innerHeight) scrollBy({ top: b.height > innerHeight - bar || b.top < bar ? b.top - bar : b.bottom - innerHeight + 16, behavior: calm.matches ? 'instant' : 'smooth' });
+    };
+    tiles.forEach(t => {
+      t.setAttribute('aria-expanded', false); t.setAttribute('aria-controls', 'ruleOpen');
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(t); } });
+    });
+    shut.addEventListener('click', () => close(true)); more.addEventListener('click', () => close(false));
+    addEventListener('click', e => { if (from && !open.contains(e.target) && !e.target.closest('.rules-grid__item')) close(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && from && !document.querySelector('.is-open[aria-modal]')) close(true); });
+    new ResizeObserver(() => { if (from) place(); }).observe(rules);
+  }
+
+  // Phones: light and dark is set in the menu, the bar keeps name, mail, language, menu
+  const theme = document.querySelector('.nav__theme'), home = document.querySelector('.nav__contact-icon'), phone = matchMedia('(max-width: 599px)');
+  const settle = () => phone.matches ? document.querySelector('.nav__overlay-footer').append(theme) : home.before(theme);
+  settle(); phone.addEventListener('change', settle);
+
+  // ── Weight: a quick tap ends before the eye sees it, so the pressed state stays a moment ──
+  addEventListener('click', e => {
+    const t = e.target.closest('.aktivitaet-card__badge, .nav > :not(.nav__lang), .nav__overlay a, .schedule-card, .aktivitaet-card, .team-card--small[data-expandable], .camp-details__card--interactive, .preise-cta__btn, .form-strip__cta, .form-submit, .map-modal__directions, .photo-grid__link, .wrapper_image, .rules-grid__item, .fold-knob, .lightbox__nav, [class$="__close"]');
+    if (t) { t.classList.add('is-down'); setTimeout(() => t.classList.remove('is-down'), 140); }
+  }, true);
+
+  // ── Windows: the page behind rests, focus goes in and comes back ──
+  const windows = $$('.nav__overlay, .map-modal, .legal-modal, .contact-modal, .member-modal, .camp-modal, .lightbox'); let last = null, shown = null;
+  const sort = () => {
+    const now = windows.filter(w => w.classList.contains('is-open')).pop() || null; if (now === shown) return;
+    if (now && !shown) last = document.activeElement;
+    [...document.body.children].forEach(el => { if (!/SCRIPT|STYLE/.test(el.tagName)) el.inert = !!now && el !== now; });
+    if (now) { if (!now.hasAttribute('tabindex')) now.tabIndex = -1; now.focus({ preventScroll: true }); } else if (last && last.isConnected) last.focus({ preventScroll: true });
+    shown = now;
+  };
+  windows.forEach(w => { w.style.outline = 'none'; new MutationObserver(sort).observe(w, { attributeFilter: ['class'] }); });
+
+  // ── The camp sign in three steps: small square (its title beside it at the top of the page), a click brings the card, a click on the card opens the window ──
+  const camp = document.getElementById('the-sticker'), sun = document.getElementById('sticker-tab'), go = document.getElementById('sticker-cta'), shut = document.getElementById('sticker-close');
+  const closed = () => camp.classList.contains('is-pill'); let opened = 0;
+  camp.querySelector('.sticker__body').addEventListener('click', e => { if (!e.target.closest('a, button')) go.click(); });
+  camp.addEventListener('click', e => { if (e.target === camp && closed()) sun.click(); });   // the title is part of the sign
+  go.addEventListener('click', () => { shut.click(); sun.focus({ preventScroll: true }); });   // coming back from the window, the sign is small again
+  new MutationObserver(() => {
+    const c = closed(); if (sun.getAttribute('aria-expanded') === String(!c)) return;
+    const inside = camp.contains(document.activeElement); sun.setAttribute('aria-expanded', !c); sun.tabIndex = c ? 0 : -1;
+    if (!c) { opened = scrollY; if (inside) go.focus({ preventScroll: true }); } else if (inside) sun.focus({ preventScroll: true });
+  }).observe(camp, { attributeFilter: ['class'] });
+  sun.setAttribute('aria-expanded', false);
+  const title = () => { camp.classList.toggle('is-titled', scrollY < 40); if (!closed() && Math.abs(scrollY - opened) > 160) shut.click(); };
+  addEventListener('scroll', title, { passive: true }); title();
+
+  // How wide a scrollbar is here (0 on phones): the windows take it out of their right margin
+  const bar = () => { const p = document.querySelector('.member-modal__panel'); document.documentElement.style.setProperty('--bar', Math.max(0, p.offsetWidth - p.clientWidth - p.clientLeft) + 'px'); };
+  bar(); addEventListener('resize', bar);
+
+  // The menu closes exactly where it was opened: its cross lies on the three lines
+  const cross = () => { const r = document.querySelector('.nav__hamburger span:nth-child(2)').getBoundingClientRect(), c = $$('.nav__close, .lightbox__close'); if (r.width) c.forEach(x => Object.assign(x.style, { right: 'auto', left: r.left + r.width / 2 - 22 + 'px', top: r.top + r.height / 2 - 22 + 'px' })); if (r.width) document.getElementById('lightbox').style.setProperty('--axis', document.documentElement.getBoundingClientRect().right - r.left - r.width / 2 + 'px'); };
+  cross();
+  document.getElementById('hamburger').addEventListener('click', cross); addEventListener('resize', cross);
+
+  // The list of languages shows which one is on
+  const tongue = () => $$('.nav__lang-dropdown [data-lang]').forEach(x => x.dataset.lang === document.documentElement.lang ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+  tongue(); new MutationObserver(tongue).observe(document.documentElement, { attributeFilter: ['lang'] });
+
+  // Every window and every group of boxes says its name
+  const named = (el, by, role) => { if (!el || !by) return; by.id ||= 'n-' + Math.random().toString(36).slice(2, 8); el.setAttribute('aria-labelledby', by.id); if (role) el.setAttribute('role', role); };
+  windows.forEach(w => named(w, w.querySelector('[class$="-modal__title"], .legal-modal__tab.is-active')));
+  $$('.check-group').forEach(g => { const f = g.closest('.form-field'), by = f.querySelector(':scope > label') || (f.previousElementSibling?.matches('.form-divider') && f.previousElementSibling); named(g, by, g.querySelector('[type="radio"]') ? 'radiogroup' : 'group'); });
+  // The map can lie on top of the camp window: Escape closes only the map
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('mapModal').classList.contains('is-open')) { e.stopImmediatePropagation(); document.getElementById('mapModalClose').click(); } }, true);
+  document.getElementById('lightboxCounter').setAttribute('aria-live', 'polite');
+  // ── The camp window has two steps: what it is, then the form. Typed data stays until the page is reloaded; nothing is stored ──
+  {
+    const win = document.getElementById('campModal'), pane = win.querySelector('.camp-modal__panel'), info = document.getElementById('campInfo'), step = document.getElementById('campForm'),
+      form = step.querySelector('form'), start = document.getElementById('campGo'), isOpen = () => win.classList.contains('is-open'); let at = 0, was = false, y = null;
+    const typed = () => [...form.elements].some(f => f.type !== 'hidden' && f.name !== '_honey' && (f.type === 'checkbox' ? f.checked : f.value));
+    const mark = () => { if (history.state?.camp) return; y = scrollY; history.scrollRestoration = 'manual'; history.pushState({ camp: 1 }, ''); };
+    const show = on => {   // on: the form
+      if (on) at = pane.scrollTop;
+      step.hidden = !on; info.hidden = on; pane.scrollTop = on ? 0 : at; (on ? step : start).focus({ preventScroll: true });
+      if (!calm.matches) (on ? step : info).animate([{ opacity: 0, transform: `translateX(${on ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    };
+    start.addEventListener('click', () => { mark(); show(true); });
+    document.getElementById('campBack').addEventListener('click', () => history.state?.camp ? history.back() : show(false));
+    addEventListener('popstate', () => {
+      if (y !== null) { scrollTo({ top: y, behavior: 'instant' }); history.scrollRestoration = 'auto'; y = null; }   // the page behind stays where it was
+      if (isOpen() && !step.hidden) show(false);
+    });   // the phone's own back button goes one step back, not off the page
+    new MutationObserver(() => {
+      if (isOpen() === was) return; was = isOpen();
+      if (was) { if (!step.hidden) mark(); return; }
+      if (step.classList.contains('is-sent')) { step.classList.remove('is-sent'); form.querySelector('.form-msg')?.remove(); step.hidden = true; }
+      else if (!typed()) step.hidden = true;
+      info.hidden = !step.hidden; if (!info.hidden) { at = 0; pane.scrollTop = 0; }
+      if (history.state?.camp) history.back();
+    }).observe(win, { attributeFilter: ['class'] });
+    new MutationObserver(() => { if (form.querySelector('.form-msg--ok')) { step.classList.add('is-sent'); pane.scrollTop = 0; } }).observe(form, { childList: true });
+  }
+
+  // The camp poster opens large, front and back
+  const poster = document.querySelector('.camp-poster');
+  if (poster) {
+    const front = poster.querySelector('img'), back = new Image(); back.dataset.full = front.src.replace('front', 'back'); back.alt = front.alt.replace('Vorderseite', 'Rückseite');
+    act(poster, poster, front.alt); poster.addEventListener('click', () => showPictures([front, back], 0));
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('lightbox').classList.contains('is-open')) { e.stopImmediatePropagation(); document.getElementById('lightboxClose').click(); } }, true);
+  // Escape with a list open closes the list, not the window around it
+  addEventListener('keydown', e => { if (e.key === 'Escape' && CSS.supports('selector(select:open)') && document.querySelector('select:open')) e.stopImmediatePropagation(); }, true);
+  // Marking text and letting go outside the window is not a click beside it
+  let down = null; addEventListener('pointerdown', e => { down = e.target; }, true);
+  addEventListener('click', e => { if (windows.includes(e.target) && e.detail && down !== e.target) e.stopImmediatePropagation(); }, true);
+
+  // ── The photo viewer: photos dissolve into each other, as large as the window allows ──
+  // The page's own picture stays in place but unseen (it takes clicks and is what a screen reader reads);
+  // what you see are layers above it, shown only once the photo is ready to be drawn.
+  const box = document.getElementById('lightbox'), img = document.getElementById('lightboxImg');
+  const stage = document.createElement('div'); stage.className = 'lightbox__stage'; stage.setAttribute('aria-hidden', 'true'); img.before(stage);
+  let turn = 0, layer = null;
+  // Where a photo that has to lose some height keeps it (0 top, 100 bottom), so heads and feet stay in
+  const keep = { '01': 65, '02': 60, '03': 30, '04': 40, '05': 40, '06': 60, '07': 35, '08': 40, '09': 35, 12: 85 };
+  const place = () => {
+    cross();
+    const W = box.clientWidth, H = box.clientHeight, css = getComputedStyle(box), px = n => parseFloat(css.getPropertyValue(n)) || 0;
+    const c = document.getElementById('lightboxClose').getBoundingClientRect(), pad = px('--edge'), row = Math.max(56, 2 * (c.top + c.height / 2)), side = px('--axis') + 28;
+    // Arrows beside the photo or in a row below it: whichever leaves more room (measured with a 16:9 photo on every page, so they stay put from photo to photo and page to page)
+    const shape = 16 / 9, rows = Math.min(W - 2 * pad, shape * (H - 2 * row)) >= Math.min(W - 2 * side, shape * (H - 2 * pad));
+    box.classList.toggle('is-rows', rows); box.style.setProperty('--row', row + 'px');
+    const w = W - 2 * (rows ? pad : side), h = H - 2 * (rows ? row : pad);
+    [...stage.children].forEach(l => {
+      const a = l.naturalWidth, b = l.naturalHeight; if (!a) return;
+      // Every landscape photo is as wide as a 16:9 one, so all stand edge to edge alike; it loses only the height that does not fit. Upright pictures are always whole
+      const wide = a / b > 1.2, x = Math.min(w, h * (wide ? shape : a / b), a * 1.5), y = Math.min(x * b / a, h);
+      Object.assign(l.style, { width: Math.round(x) + 'px', height: Math.round(y) + 'px', objectPosition: '50% ' + (keep[(l.src.match(/header-(\d+)\.jpg/) || [])[1]] ?? 50) + '%' });
+    });
+    if (layer) Object.assign(img.style, { width: layer.style.width, height: layer.style.height });
+  };
+  const show = async src => {
+    const me = ++turn, asked = performance.now(), next = new Image(); next.src = src;
+    if (!box.classList.contains('is-open') || !stage.dataset.on) { stage.replaceChildren(); layer = null; }
+    stage.dataset.on = 1;
+    await next.decode().catch(() => {}); if (me !== turn) return;
+    const old = layer; layer = next; stage.append(next); place();
+    const ease = { duration: calm.matches ? 1 : 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' };
+    // Opening: the window itself fades in, with the photo already in it
+    if (old || performance.now() - asked > 80) next.animate([{ opacity: 0 }, { opacity: 1 }], ease);
+    const same = old && old.style.width === next.style.width && old.style.height === next.style.height;
+    [...stage.children].slice(0, -1).forEach(l => { (l.animate(same ? [{ opacity: 1 }, { opacity: 1 }] : [{ opacity: getComputedStyle(l).opacity }, { opacity: 0 }], ease)).finished.then(() => l.remove(), () => {}); });
+    [1, -1].forEach(d => { const n = window.pictureAt(d); new Image().src = n.dataset.full || n.src; });
+  };
+  new MutationObserver(list => {
+    if (list.some(m => m.attributeName === 'src')) { const src = img.getAttribute('src'); if (src) show(src); else { turn++; delete stage.dataset.on; } }   // closing: the photo stays while the window fades
+    stage.style.transform = img.style.transform;
+  }).observe(img, { attributeFilter: ['src', 'style'] });
+  addEventListener('resize', place);
+
+  // ── Small typographic care, in every language: "1. Dan" and "14, 1200" stay on one line; club and founder names keep German capitals ──
+  $$('.nav__logo, .hero h1, .footer__brand h2, .rules-grid__author').forEach(e => { e.lang = 'de'; });
+  $$('.team-card h2, .aktivitaet-card h2').forEach(e => e.setAttribute('aria-level', 3));
+  const tidy = () => $$('.team-small__role, .team-card .heading-3, .footer__map-link, .schedule-card__location span').forEach(e => e.childNodes.forEach(n => {
+    if (n.nodeType !== 3) return; const t = n.data.replace(/(\d\.?(?:st|nd|rd|th)?) (?=(?:Dan|Kyu)\b)/g, '$1\u00a0').replace(/(\d+,) (?=\d{4}\b)/g, '$1\u00a0'); if (t !== n.data) n.data = t;
+  }));
+  tidy(); new MutationObserver(tidy).observe(document.documentElement, { attributeFilter: ['lang'] });
+})();
