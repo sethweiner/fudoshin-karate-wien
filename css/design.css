@@ -968,6 +968,8 @@ button.nav__spy::after, button.nav__spy.at-end::after { content: ''; align-self:
 .member-modal .is-sent .form-info { display: none; }
 .member-modal .is-sent .form-body { margin-top: 0; }
 .preise-note.preise-note--trial { font: var(--type-text); letter-spacing: var(--track-text); opacity: 1; padding-bottom: 0; }
+@media (min-width: 1024px) { .preise-cta__btn { width: calc((100% + var(--gap)) * 9 / 12 - var(--gap)); } }   /* ends with the section's name in the bar; full width from tablet down */
+@media (min-width: 1024px) and (max-width: 1199px) { .preise-cta__btn { width: calc(100% - 3 * clamp(2.75rem, 5.6vw, 4.25rem) - 4.25rem - var(--gap) - 3 * var(--space-2)); } }   /* same line: the bar's icons are narrower and closer here */
 :is(.camp-modal, .member-modal) .form-filled > p { margin: 0 0 var(--space-4); padding: 0 var(--inset); }
 .form-field[hidden], .form-filled [hidden] { display: none !important; }
 .is-sent .form-body { display: flex; flex-direction: column; }
