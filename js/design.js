@@ -272,6 +272,19 @@
   document.getElementById('lightboxCounter').setAttribute('aria-live', 'polite');
   // ── Registrations as a PDF (js/form-pdf.js), for camp and membership: empty for paper, or filled in: it goes to the club with the email, and the sender can save it.
   // Made on this device, kept only until the window closes. host: gets .is-sent once the registration has arrived; pane: what scrolls ──
+  // After sending, a button opens WhatsApp with a ready message to the club. The number stands in <body data-whatsapp="43…">, digits only; empty: no button.
+  // The message is always German, for the club, and holds no names
+  const news = { kontakt: 'eine Nachricht', mitglied: 'eine Mitgliedsanmeldung', sommercamp: 'eine Anmeldung für das Sommercamp' };
+  Object.keys(news).forEach(kind => {
+    const form = document.querySelector(`form[name="${kind}"]`);
+    if (form) new MutationObserver(() => {
+      const number = document.body.dataset.whatsapp, msg = form.querySelector('.form-msg--ok');
+      if (!number || !msg || msg.querySelector('a')) return;
+      const a = document.createElement('a'); a.className = 'form-submit goes'; a.target = '_blank'; a.rel = 'noopener'; a.dataset.i18n = 'form.whatsapp';
+      a.href = `https://wa.me/${number}?text=${encodeURIComponent(`Hallo, ich habe gerade ${news[kind]} über fudoshin.at geschickt.`)}`;
+      a.textContent = translations[document.documentElement.lang || 'de']['form.whatsapp']; msg.append(a);
+    }).observe(form, { childList: true });
+  });
   // The payment reference takes the name as it is typed and keeps it after sending
   const payFor = (form, id, key) => {
     const ref = document.getElementById(id), put = () => {

@@ -982,6 +982,7 @@ button.nav__spy::after, button.nav__spy.at-end::after { content: ''; align-self:
 .is-sent .form-body { display: flex; flex-direction: column; }
 .form-msg.form-msg:focus-visible { outline: 0 !important; }   /* focused by the script so it is read aloud, not a control */
 .is-sent .form-msg { order: -1; font: var(--type-lead); }
+.form-msg .form-submit { margin-top: var(--space-4); }   /* WhatsApp */
 
 @media (hover: hover) and (pointer: fine) {
   .camp-part summary:hover::after { translate: 0 3px; border-color: var(--color-accent); }

@@ -2057,7 +2057,7 @@
   <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js" defer></script>
   <link rel="stylesheet" href="css/design.css">
 </head>
-<body>
+<body data-whatsapp="">
 
   <!-- ══════════════ NAV — desktop ══════════════ -->
   <nav class="nav" role="navigation" aria-label="Hauptnavigation" data-i18n-aria="nav.aria">
@@ -2980,10 +2980,8 @@
             <p><a href="tel:+436801280502" style="border-bottom:1px solid var(--color-border);" data-i18n="contact.phone.number">+43 680 1280502</a></p>
           </div>
         </div>
-        <form class="form-body" name="kontakt" method="POST" action="https://formsubmit.co/ajax/office@fudoshin.at">
-          <input type="hidden" name="_subject" value="Fudoshin Karate — Kontaktformular">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form class="form-body" name="kontakt" method="POST" action="/api/form">
+          <input type="hidden" name="_form" value="kontakt">
           <input type="hidden" name="Open Spreadsheet" value="https://docs.google.com/spreadsheets/d/1jK0U-7jsn28zrsrx-rRlyb3lNGp9U2o-CNIlfm0dHtg/edit#gid=773346652">
           <p style="display:none"><input name="_honey"></p>
           <div class="form-grid">
@@ -3046,10 +3044,8 @@
                 <div><dt data-i18n="camp.pay.ref">Verwendungszweck</dt><dd>Mitgliedschaft · <span data-i18n="member.pay.name">Vor- und Nachname</span></dd></div>
               </dl>
             </div></div></details>
-        <form class="form-body" name="mitglied" method="POST" action="https://formsubmit.co/ajax/office@fudoshin.at">
-          <input type="hidden" name="_subject" value="Fudoshin Karate — Mitgliedsanmeldung">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form class="form-body" name="mitglied" method="POST" action="/api/form">
+          <input type="hidden" name="_form" value="mitglied">
           <input type="hidden" name="Open Spreadsheet" value="https://docs.google.com/spreadsheets/d/1jK0U-7jsn28zrsrx-rRlyb3lNGp9U2o-CNIlfm0dHtg/edit#gid=701910726">
           <p style="display:none"><input name="_honey"></p>
           <p class="form-paper"><span data-i18n="camp.form.paper">Lieber auf Papier?</span> <button type="button" data-i18n="camp.form.paper.link">Formular als PDF</button></p>
@@ -3225,10 +3221,8 @@
 <div class="camp-step camp-form" id="campForm" tabindex="-1" hidden>
 <button type="button" class="camp-back" id="campBack" data-i18n="camp.back">Zurück</button>
 <!-- Registration form -->
-        <form class="form-body" name="sommercamp" method="POST" action="https://formsubmit.co/ajax/office@fudoshin.at">
-          <input type="hidden" name="_subject" value="Fudoshin Karate — Sommercamp-Anmeldung">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form class="form-body" name="sommercamp" method="POST" action="/api/form">
+          <input type="hidden" name="_form" value="sommercamp">
           <input type="hidden" name="Open Spreadsheet" value="https://docs.google.com/spreadsheets/d/1jK0U-7jsn28zrsrx-rRlyb3lNGp9U2o-CNIlfm0dHtg/edit">
           <p style="display:none"><input name="_honey"></p>
           <p class="form-paper"><span data-i18n="camp.form.paper">Lieber auf Papier?</span> <button type="button" data-i18n="camp.form.paper.link">Formular als PDF</button></p>
@@ -3851,9 +3845,9 @@
   </script>
 
   <script>
-    // ── FORM SUBMISSION (Formsubmit.co + Google Sheets) ─────────────
+    // ── FORM SUBMISSION (netlify/functions/form.mjs + Google Sheets) ─────────────
     var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyqPYHlYH1dbuH7IdE3DHy77gTjl7d2r0lB8t6I9fZkMrsDnC5Yorh-vv8KIAdL9DGH/exec';
-    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function(form) {
+    document.querySelectorAll('form[action="/api/form"]').forEach(function(form) {
       form.addEventListener('input', function() { var m = form.querySelector('.form-msg'); if (m) m.remove(); });
       form.addEventListener('submit', function(e) {
         e.preventDefault();
