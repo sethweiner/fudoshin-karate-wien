@@ -2923,6 +2923,16 @@
 </div>
 <button type="button" class="form-submit form-submit--accent camp-go" id="campGo" data-i18n="sticker.cta">Anmelden →</button>
 <div class="camp-parts">
+<details class="camp-part" open><summary><span data-i18n="camp.pay.title">Anmeldung und Zahlungsinformationen</span></summary><div class="camp-part__in"><div class="pay">
+              <p data-i18n="camp.pay.intro">Die Anmeldung zum Karate-Sommercamp erfolgt durch Überweisung des Teilnahmebeitrags in Höhe von 325 € auf folgendes Vereinskonto:</p>
+              <dl>
+                <div><dt data-i18n="camp.pay.holder">Kontoinhaber</dt><dd>SPORTUNION Fudoshin Karate Do Club Wien</dd></div>
+                <div><dt>IBAN</dt><dd class="pay__iban">AT81 2011 1843 2757 9400</dd></div>
+                <div><dt data-i18n="camp.pay.ref">Verwendungszweck</dt><dd>Sommercamp 2027 · <span data-i18n="camp.pay.child">Vor- und Nachname des Kindes</span></dd></div>
+              </dl>
+              <p><strong data-i18n="camp.pay.binding">Mit Eingang des Teilnahmebeitrags ist die Anmeldung verbindlich.</strong></p>
+              <p data-i18n="camp.pay.early">Da die Teilnehmerzahl begrenzt ist, empfehlen wir eine frühzeitige Anmeldung.</p>
+            </div></div></details>
 <details class="camp-part"><summary><span data-i18n="camp.activities.label">Das erwartet euch:</span></summary><div class="camp-part__in"><p class="camp-intro__activities" data-i18n="camp.activities">Karate · Selbstverteidigung · Fallschule · Bewegungsspiele · Kreative Angebote · Ausflüge (Spielplätze, Kino, Museum)</p><div class="camp-secondary__row">
             <span class="camp-secondary__label" data-i18n="camp.table.included.label">Inklusive</span>
             <span class="camp-secondary__value" data-i18n="camp.table.included.value">Betreuung, Programm, Ausflüge, warmes Mittagessen, gesunde Jausen, Snacks und Obst</span>
@@ -3046,14 +3056,23 @@
               <label for="sc-nachricht" data-i18n="camp.form.notes.label">Anmerkungen</label>
               <textarea id="sc-nachricht" name="anmerkungen" placeholder="Fragen oder Hinweise" data-i18n-placeholder="camp.form.notes.ph"></textarea>
             </div>
-            <div class="camp-secondary__row camp-pay form-grid--full">
-            <span class="camp-secondary__label" data-i18n="camp.table.payment.label">Zahlung</span>
-            <span class="camp-secondary__value" data-i18n="camp.table.payment.value">Wir bestätigen den Platz per E-Mail und schicken Ihnen die Zahlungsdaten. Bitte erst danach überweisen.</span>
-          </div>
+            <div class="camp-pay form-grid--full">
+              <p class="form-divider" data-i18n="camp.pay.title">Anmeldung und Zahlungsinformationen</p>
+              <div class="pay">
+              <p data-i18n="camp.pay.intro">Die Anmeldung zum Karate-Sommercamp erfolgt durch Überweisung des Teilnahmebeitrags in Höhe von 325 € auf folgendes Vereinskonto:</p>
+              <dl>
+                <div><dt data-i18n="camp.pay.holder">Kontoinhaber</dt><dd>SPORTUNION Fudoshin Karate Do Club Wien</dd></div>
+                <div><dt>IBAN</dt><dd class="pay__iban">AT81 2011 1843 2757 9400</dd></div>
+                <div><dt data-i18n="camp.pay.ref">Verwendungszweck</dt><dd>Sommercamp 2027 · <span id="campPayName" data-i18n="camp.pay.child">Vor- und Nachname des Kindes</span></dd></div>
+              </dl>
+              <p><strong data-i18n="camp.pay.binding">Mit Eingang des Teilnahmebeitrags ist die Anmeldung verbindlich.</strong></p>
+              <p data-i18n="camp.pay.early">Da die Teilnehmerzahl begrenzt ist, empfehlen wir eine frühzeitige Anmeldung.</p>
+              </div>
+            </div>
             <div class="form-field form-grid--full form-field--check">
               <div class="check-group">
                 <label class="check-item" data-i18n-after="camp.form.join"><input type="checkbox" name="teilnahme" value="ja" required=""> Ich melde mein Kind zum Camp an und bin mit der Teilnahme an altersgerechtem Karatetraining, Selbstverteidigung, Fallschule, Bewegungsspielen, kreativen Angeboten und betreuten Ausflügen (Indoor-/Outdoor-Spielplätze, Kino, Museum) einverstanden.</label>
-                <label class="check-item" data-i18n-after="camp.form.terms"><input type="checkbox" name="bedingungen" value="ja" required=""> Den Komplettpreis von 325 € bezahle ich, sobald der Platz bestätigt ist.</label>
+                <label class="check-item" data-i18n-after="camp.form.terms"><input type="checkbox" name="bedingungen" value="ja" required=""> Ich überweise den Komplettpreis von 325 € auf das Vereinskonto. Mit Eingang des Teilnahmebeitrags ist die Anmeldung verbindlich.</label>
                 <label class="check-item" data-i18n-after="camp.form.correct"><input type="checkbox" name="richtigkeit" value="ja" required=""> Ich bestätige die Richtigkeit meiner Angaben und meine Berechtigung zur Anmeldung.</label>
               </div>
             </div>

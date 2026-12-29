@@ -949,8 +949,8 @@ button.nav__spy::after, button.nav__spy.at-end::after { content: ''; align-self:
 .camp-part__in > .camp-secondary__row > .camp-secondary__value { font: var(--type-text); letter-spacing: var(--track-text); }
 .camp-part__in > .camp-intro__activities { font: var(--type-text); letter-spacing: var(--track-text); opacity: 1; }
 .camp-part__in > .camp-secondary__row { display: block; border: 0; padding: 0; }
-.camp-part__in > .camp-secondary__row > *, .camp-pay > * { display: block; text-align: left; opacity: 1; }
-.camp-part__in .camp-secondary__label, .camp-pay .camp-secondary__label { opacity: var(--grey); }
+.camp-part__in > .camp-secondary__row > * { display: block; text-align: left; opacity: 1; }
+.camp-part__in .camp-secondary__label { opacity: var(--grey); }
 .camp-part__in > .camp-modal__gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: var(--space-2) 0 0; }
 .camp-part__in > .camp-modal__gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 
@@ -959,8 +959,14 @@ button.nav__spy::after, button.nav__spy.at-end::after { content: ''; align-self:
 .camp-modal .camp-form .form-body { margin-top: var(--space-4); }
 .camp-back { display: flex; align-items: center; min-height: 2.75rem; margin: calc(-1 * var(--space-3)) 0 0; padding: 0 var(--inset); background: none; border: 0; color: var(--color-fg); font: var(--type-name); letter-spacing: var(--track-name); text-transform: uppercase; cursor: pointer; }
 .camp-back::before { content: ''; flex: none; width: 1rem; height: 1rem; margin-right: .5rem; background: currentColor; -webkit-mask: var(--i-next) center / contain no-repeat; mask: var(--i-next) center / contain no-repeat; scale: -1 1; transition: translate var(--t-release) var(--ease-settle), background-color var(--t-answer) var(--ease-line); }
-.camp-pay { display: block; border-top: var(--line); padding: var(--space-3) var(--inset); margin-top: var(--space-6); }
-.is-sent :is(.camp-back, .form-body > .form-submit, .form-grid, .form-paper) { display: none; }
+/* where to pay: in the camp's description, in the form and after sending */
+.pay, .pay dl { display: grid; row-gap: var(--space-4); margin: 0; }
+.camp-modal__body .pay :is(p, dt, dd) { margin: 0; padding: 0; font: var(--type-text); letter-spacing: var(--track-text); opacity: 1; }
+.camp-modal__body .pay dt { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; opacity: var(--grey); }
+.camp-modal__body .pay dd { overflow-wrap: anywhere; }
+.camp-modal__body .pay .pay__iban { font: var(--type-name); letter-spacing: var(--track-name); user-select: all; }   /* one tap selects all of it */
+.camp-pay .pay { padding: var(--space-2) var(--inset) var(--space-4); }
+.is-sent :is(.camp-back, .form-body > .form-submit, .form-grid > :not(.camp-pay), .form-paper), .member-modal .is-sent .form-grid { display: none; }
 :is(.camp-modal, .member-modal) .form-body > .form-paper { margin: var(--space-3) 0 var(--space-6); padding: 0 var(--inset); }
 .form-paper button { min-height: 2.75rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline 1px; text-underline-offset: 3px; }
 .camp-legal { padding: 0 var(--inset); display: grid; row-gap: var(--space-2); opacity: var(--grey); }
@@ -1014,7 +1020,6 @@ button.nav__spy::after, button.nav__spy.at-end::after { content: ''; align-self:
 }
 #ueber .fold__in { row-gap: var(--space-3); }   /* the same air between paragraphs in all three texts */
 :is(.form-submit, .preise-cta__btn).goes { gap: .5rem; } :is(.form-submit, .preise-cta__btn).goes::after { margin: calc((1lh - 1rem) / 2) 0 0; align-self: flex-start; }
-.camp-pay .camp-secondary__value { font: var(--type-text); letter-spacing: var(--track-text); }
 .camp-modal__body { padding-bottom: var(--space-4); }
 @media (max-width: 599px) { .camp-info :is(.is-time, .is-ages) { padding-right: 0; } .camp-info .is-time .camp-details__value { letter-spacing: 0; } }
 @media (min-width: 600px) and (max-width: 679px) { .camp-go.goes { gap: .25rem; letter-spacing: 0; } }

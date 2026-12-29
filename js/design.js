@@ -321,11 +321,17 @@
     new MutationObserver(() => {
       if (isOpen() === was) return; was = isOpen();
       if (was) { if (!step.hidden) mark(); return; }
-      if (step.classList.contains('is-sent')) { copy.clear(); step.hidden = true; }
+      if (step.classList.contains('is-sent')) { copy.clear(); payName(); step.hidden = true; }
       else if (!typed()) step.hidden = true;
       info.hidden = !step.hidden; if (!info.hidden) { at = 0; pane.scrollTop = 0; }
       if (history.state?.camp) history.back();
     }).observe(win, { attributeFilter: ['class'] });
+    // The payment reference takes the child's name as it is typed and keeps it after sending
+    const ref = document.getElementById('campPayName'), payName = () => {
+      const n = ['vorname', 'nachname'].map(k => form.elements[k].value.trim()).filter(Boolean).join(' ');
+      if (n) { ref.removeAttribute('data-i18n'); ref.textContent = n; } else { ref.dataset.i18n = 'camp.pay.child'; ref.textContent = translations[document.documentElement.lang || 'de']['camp.pay.child']; }
+    };
+    form.addEventListener('input', payName); form.addEventListener('change', payName);
     // Fields that only some parents need appear when they do; health data needs its own consent
     const el = form.elements, need = (box, on) => { const f = box.querySelector('input'); box.hidden = !on; f.required = on; if (!on) f.type === 'checkbox' ? f.checked = false : f.value = ''; };
     const ask = () => {

@@ -114,17 +114,22 @@ export async function camp(d) {
   a.text('Anmeldung', L, 66, `40px ${HEAD}`); a.text('Karate-Sommercamp 2027', L, 95, `27px ${HEAD}`, RED); a.y = 112;
   { let x = L; for (const [k, w] of [['dates', 96], ['times', 100], ['ages', 72], ['location', 164], ['cost', 0]]) { const width = w || R - x; a.field(say(`camp.table.${k}.label`), '', x, width, 32); a.text(say(`camp.table.${k}.value`).replace(' Komplettpreis', ''), x + 8, a.y + 25, `9.5px ${BODY}`); x += width; } a.y += 34; }
   a.heading(say('camp.form.div1'));
-  a.field('Vor- und Nachname', child, L, half); a.field(say('camp.form.dob.label'), day(d.geburtsdatum), right, half); a.y += 50;
-  a.field(say('camp.form.address.label'), d.wohnadresse, L, full); a.y += 44;
+  a.field('Vor- und Nachname', child, L, half, 38); a.field(say('camp.form.dob.label'), day(d.geburtsdatum), right, half, 38); a.y += 44;
+  a.field(say('camp.form.address.label'), d.wohnadresse, L, full, 38); a.y += 38;
   a.heading(say('camp.form.parent'));
-  a.field(say('camp.form.parentname.label'), d['eltern-name'], L, half); a.field(say('camp.form.phone.label'), d.telefon, right, half); a.y += 50;
-  a.field(say('camp.form.email.label'), d.email, L, half); a.field(say('camp.form.address2.label'), d['eltern-adresse'], right, half); a.y += 50;
-  a.field(say('camp.form.emergency.label') + ' (Name und Telefon)', d.notfallkontakt, L, full); a.y += 44;
+  a.field(say('camp.form.parentname.label'), d['eltern-name'], L, half, 38); a.field(say('camp.form.phone.label'), d.telefon, right, half, 38); a.y += 44;
+  a.field(say('camp.form.email.label'), d.email, L, half, 38); a.field(say('camp.form.address2.label'), d['eltern-adresse'], right, half, 38); a.y += 44;
+  a.field(say('camp.form.emergency.label') + ' (Name und Telefon)', d.notfallkontakt, L, full, 38); a.y += 38;
   a.heading(say('camp.form.div2'));
-  a.field(say('camp.form.food.label'), '', L, full); { let x = L + 8; for (const f of translations.de['camp.form.food'].slice(1)) x = a.choice(f + (f === 'Sonstiges' ? ':' : ''), d.ernaehrung === f, x, a.y + 20); x -= 8; if (d['ernaehrung-sonstiges']) { const y = a.y; a.y += 1; fit(a, d['ernaehrung-sonstiges'], x, R - x - 4, y + 28.6); a.y = y; } else a.rule(x, a.y + 30, R - x - 8, .5); } a.y += 50;
+  a.field(say('camp.form.food.label'), '', L, full, 38); { let x = L + 8; for (const f of translations.de['camp.form.food'].slice(1)) x = a.choice(f + (f === 'Sonstiges' ? ':' : ''), d.ernaehrung === f, x, a.y + 20); x -= 8; if (d['ernaehrung-sonstiges']) { const y = a.y; a.y += 1; fit(a, d['ernaehrung-sonstiges'], x, R - x - 4, y + 28.6); a.y = y; } else a.rule(x, a.y + 30, R - x - 8, .5); } a.y += 44;
   a.field(say('camp.form.allergy.label'), '', L, full, 62); { let x = L + 8; for (const f of ['Nein', 'Ja']) x = a.choice(f === 'Ja' ? 'Ja, welche?' : f, d.allergien === f, x, a.y + 20); if (d['allergien-welche']) fit(a, d['allergien-welche'], L + 8, full - 16, a.y + 51); else a.rule(L + 8, a.y + 54, full - 16, .5); } a.y += 68;
-  a.field(say('camp.form.health.label'), d.gesundheit, L, full, 96); a.y += 104;
-  a.agree(say('camp.form.healthok'), d['einwilligung-gesundheitsdaten'], 8.5);
+  a.field(say('camp.form.health.label'), d.gesundheit, L, full, 58); a.y += 66;
+  a.agree(say('camp.form.healthok'), d['einwilligung-gesundheitsdaten'], 8);
+  a.y -= 6; a.heading(say('camp.pay.title')); a.para(say('camp.pay.intro'), 8.5); a.y += 5;
+  a.field(say('camp.pay.holder'), '', L, 212, 42); a.text('SPORTUNION Fudoshin Karate Do Club Wien', L + 8, a.y + 25, `9.5px ${BODY}`);
+  a.field('IBAN', '', L + 212, 136, 42); a.text('AT81 2011 1843 2757 9400', L + 220, a.y + 25, `9.5px ${BODY}`);
+  a.field(say('camp.pay.ref'), '', L + 348, full - 348, 42); a.text('Sommercamp 2027 ·', L + 356, a.y + 25, `9.5px ${BODY}`); fit(a, child || say('camp.pay.child'), L + 356, full - 358, a.y + 37, 9.5); a.y += 47;
+  a.para(say('camp.pay.binding') + ' ' + say('camp.pay.early'), 8.5);
 
   const b = sheet(logo, 2, 2, note);
   b.text('Einverständnis', L, 66, `40px ${HEAD}`); b.text('Karate-Sommercamp 2027', L, 95, `27px ${HEAD}`, RED); b.y = 112;
@@ -144,7 +149,7 @@ export async function camp(d) {
 }
 
 // one line of an answer beside or below a choice, smaller when long
-function fit(p, s, x, width, y) { const g = p.c.getContext('2d'); let size = 11; do { g.font = `${size}px ${BODY}`; } while (g.measureText(s).width > width && (size -= .5) > 4); p.text(s, x, y, `${size}px ${BODY}`); }
+function fit(p, s, x, width, y, size = 11) { const g = p.c.getContext('2d'); do { g.font = `${size}px ${BODY}`; } while (g.measureText(s).width > width && (size -= .5) > 4); p.text(s, x, y, `${size}px ${BODY}`); }
 
 // the smallest possible PDF: each page is one picture
 function pdf(pages) {
