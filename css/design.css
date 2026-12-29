@@ -961,12 +961,13 @@ button.nav__spy::after, button.nav__spy.at-end::after { content: ''; align-self:
 .camp-back::before { content: ''; flex: none; width: 1rem; height: 1rem; margin-right: .5rem; background: currentColor; -webkit-mask: var(--i-next) center / contain no-repeat; mask: var(--i-next) center / contain no-repeat; scale: -1 1; transition: translate var(--t-release) var(--ease-settle), background-color var(--t-answer) var(--ease-line); }
 /* where to pay: in the camp's description, in the form and after sending */
 .pay, .pay dl { display: grid; row-gap: var(--space-4); margin: 0; }
-.camp-modal__body .pay :is(p, dt, dd) { margin: 0; padding: 0; font: var(--type-text); letter-spacing: var(--track-text); opacity: 1; }
-.camp-modal__body .pay dt { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; opacity: var(--grey); }
-.camp-modal__body .pay dd { overflow-wrap: anywhere; }
-.camp-modal__body .pay .pay__iban { font: var(--type-name); letter-spacing: var(--track-name); user-select: all; }   /* one tap selects all of it */
+:is(.camp-modal__body, .member-modal__body) .pay :is(p, dt, dd) { margin: 0; padding: 0; font: var(--type-text); letter-spacing: var(--track-text); opacity: 1; }
+:is(.camp-modal__body, .member-modal__body) .pay dt { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; opacity: var(--grey); }
+:is(.camp-modal__body, .member-modal__body) .pay dd { overflow-wrap: anywhere; }
+:is(.camp-modal__body, .member-modal__body) .pay .pay__iban { font: var(--type-name); letter-spacing: var(--track-name); user-select: all; }   /* one tap selects all of it */
+.member-pay { margin-top: var(--space-5); border-bottom: var(--line); }
 .camp-pay .pay { padding: var(--space-2) var(--inset) var(--space-4); }
-.is-sent :is(.camp-back, .form-body > .form-submit, .form-grid > :not(.camp-pay), .form-paper), .member-modal .is-sent .form-grid { display: none; }
+.is-sent :is(.camp-back, .form-body > .form-submit, .form-grid > :not(.camp-pay), .form-paper, .member-pay), .is-sent.is-trial .camp-pay { display: none; }
 :is(.camp-modal, .member-modal) .form-body > .form-paper { margin: var(--space-3) 0 var(--space-6); padding: 0 var(--inset); }
 .form-paper button { min-height: 2.75rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline 1px; text-underline-offset: 3px; }
 .camp-legal { padding: 0 var(--inset); display: grid; row-gap: var(--space-2); opacity: var(--grey); }

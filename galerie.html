@@ -2784,6 +2784,15 @@
             <p class="type-heading" data-i18n-html="member.fee.amount">175€ <span class="type-small">/ Semester</span></p>
           </div>
         </div>
+        <details class="camp-part member-pay"><summary><span data-i18n="member.pay.title">Zahlungsinformationen</span></summary><div class="camp-part__in"><div class="pay">
+              <p data-i18n="member.pay.intro">Der Mitgliedsbeitrag wird auf folgendes Vereinskonto überwiesen:</p>
+              <dl>
+                <div><dt data-i18n="member.pay.fee">Beitrag</dt><dd data-i18n="member.pay.amount">175 € pro Semester, ab der 2. Person 125 €</dd></div>
+                <div><dt data-i18n="camp.pay.holder">Kontoinhaber</dt><dd>SPORTUNION Fudoshin Karate Do Club Wien</dd></div>
+                <div><dt>IBAN</dt><dd class="pay__iban">AT81 2011 1843 2757 9400</dd></div>
+                <div><dt data-i18n="camp.pay.ref">Verwendungszweck</dt><dd>Mitgliedschaft · <span data-i18n="member.pay.name">Vor- und Nachname</span></dd></div>
+              </dl>
+            </div></div></details>
         <form class="form-body" name="mitglied" method="POST" action="https://formsubmit.co/ajax/office@fudoshin.at">
           <input type="hidden" name="_subject" value="Fudoshin Karate — Mitgliedsanmeldung">
           <input type="hidden" name="_template" value="table">
@@ -2880,6 +2889,18 @@
             <p class="form-divider" data-i18n="member.form.privacy.title">Datenschutz</p>
             <div class="form-grid--full camp-legal">
               <p class="type-small" data-i18n="member.form.privacy">Verantwortlich: SPORTUNION Fudoshin Karate Do Club Wien, office@fudoshin.at. Anmeldedaten dienen der Organisation und Durchführung des Trainings; Gesundheitsdaten ausschließlich der sicheren Betreuung. Daten werden nur so lange aufbewahrt, wie es für den jeweiligen Zweck oder gesetzliche Pflichten erforderlich ist. Betroffene haben insbesondere Rechte auf Auskunft, Berichtigung, Löschung und Beschwerde bei der Datenschutzbehörde.</p>
+            </div>
+            <div class="camp-pay form-grid--full">
+              <p class="form-divider" data-i18n="member.pay.title">Zahlungsinformationen</p>
+              <div class="pay">
+              <p data-i18n="member.pay.intro">Der Mitgliedsbeitrag wird auf folgendes Vereinskonto überwiesen:</p>
+              <dl>
+                <div><dt data-i18n="member.pay.fee">Beitrag</dt><dd data-i18n="member.pay.amount">175 € pro Semester, ab der 2. Person 125 €</dd></div>
+                <div><dt data-i18n="camp.pay.holder">Kontoinhaber</dt><dd>SPORTUNION Fudoshin Karate Do Club Wien</dd></div>
+                <div><dt>IBAN</dt><dd class="pay__iban">AT81 2011 1843 2757 9400</dd></div>
+                <div><dt data-i18n="camp.pay.ref">Verwendungszweck</dt><dd>Mitgliedschaft · <span id="memberPayName" data-i18n="member.pay.name">Vor- und Nachname</span></dd></div>
+              </dl>
+              </div>
             </div>
           </div>
           <button type="submit" class="form-submit form-submit--accent" data-i18n="member.form.submit">Anmeldung absenden →</button>

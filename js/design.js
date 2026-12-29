@@ -272,6 +272,14 @@
   document.getElementById('lightboxCounter').setAttribute('aria-live', 'polite');
   // ── Registrations as a PDF (js/form-pdf.js), for camp and membership: empty for paper, or filled in: it goes to the club with the email, and the sender can save it.
   // Made on this device, kept only until the window closes. host: gets .is-sent once the registration has arrived; pane: what scrolls ──
+  // The payment reference takes the name as it is typed and keeps it after sending
+  const payFor = (form, id, key) => {
+    const ref = document.getElementById(id), put = () => {
+      const n = ['vorname', 'nachname'].map(k => form.elements[k].value.trim()).filter(Boolean).join(' ');
+      if (n) { ref.removeAttribute('data-i18n'); ref.textContent = n; } else { ref.dataset.i18n = key; ref.textContent = translations[document.documentElement.lang || 'de'][key]; }
+    };
+    form.addEventListener('input', put); form.addEventListener('change', put); return put;
+  };
   const withPdf = (form, kind, host, pane) => {
     const make = async d => (await import('./form-pdf.js'))[kind](d);
     const keep = file => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
@@ -292,14 +300,14 @@
     return { clear() { host.classList.remove('is-sent'); form.querySelector('.form-msg')?.remove(); box.remove(); filled = ready = null; } };
   };
   {
-    const win = document.getElementById('memberModal'), host = win.querySelector('.member-modal__body'), form = win.querySelector('form'), copy = withPdf(form, 'member', host, win.querySelector('.member-modal__panel'));
+    const win = document.getElementById('memberModal'), host = win.querySelector('.member-modal__body'), form = win.querySelector('form'), copy = withPdf(form, 'member', host, win.querySelector('.member-modal__panel')), payName = payFor(form, 'memberPayName', 'member.pay.name');
     // Under 18: a parent's name is needed
     const consent = document.getElementById('memberHealthOk'), parent = document.getElementById('memberParent'), name = parent.querySelector('input');
     const ask = () => { const b = form.elements.geburtsdatum.valueAsDate, t = new Date(), young = !!b && b.getUTCFullYear() > 1900 && b < t && new Date(b.getUTCFullYear() + 18, b.getUTCMonth(), b.getUTCDate()) > t; parent.hidden = !young; name.required = young;
       const ill = !!form.elements.gesundheit.value.trim(), ok = form.elements['einwilligung-gesundheitsdaten']; consent.hidden = !ill; ok.required = ill; if (!ill) ok.checked = false; };   // health data needs its own consent
     form.addEventListener('input', ask); form.addEventListener('change', ask); form.addEventListener('reset', () => setTimeout(ask));
-    form.addEventListener('submit', () => { if (parent.hidden) name.value = ''; }, true);
-    new MutationObserver(() => { if (!win.classList.contains('is-open') && host.classList.contains('is-sent')) copy.clear(); }).observe(win, { attributeFilter: ['class'] });
+    form.addEventListener('submit', () => { if (parent.hidden) name.value = ''; host.classList.toggle('is-trial', form.elements.schnupper.checked); }, true);   // who wants a trial class first is not asked to pay yet
+    new MutationObserver(() => { if (!win.classList.contains('is-open') && host.classList.contains('is-sent')) { copy.clear(); payName(); } }).observe(win, { attributeFilter: ['class'] });
   }
   // ── The camp window has two steps: what it is, then the form. Typed data stays until the page is reloaded; nothing is stored ──
   {
@@ -326,12 +334,7 @@
       info.hidden = !step.hidden; if (!info.hidden) { at = 0; pane.scrollTop = 0; }
       if (history.state?.camp) history.back();
     }).observe(win, { attributeFilter: ['class'] });
-    // The payment reference takes the child's name as it is typed and keeps it after sending
-    const ref = document.getElementById('campPayName'), payName = () => {
-      const n = ['vorname', 'nachname'].map(k => form.elements[k].value.trim()).filter(Boolean).join(' ');
-      if (n) { ref.removeAttribute('data-i18n'); ref.textContent = n; } else { ref.dataset.i18n = 'camp.pay.child'; ref.textContent = translations[document.documentElement.lang || 'de']['camp.pay.child']; }
-    };
-    form.addEventListener('input', payName); form.addEventListener('change', payName);
+    const payName = payFor(form, 'campPayName', 'camp.pay.child');
     // Fields that only some parents need appear when they do; health data needs its own consent
     const el = form.elements, need = (box, on) => { const f = box.querySelector('input'); box.hidden = !on; f.required = on; if (!on) f.type === 'checkbox' ? f.checked = false : f.value = ''; };
     const ask = () => {

@@ -77,6 +77,13 @@ function photos(b, d, filled, first) {
   b.y += 2; b.para(say('camp.form.photo.note'), 7.5);
 }
 
+// The club's account and what to write on the transfer
+function account(p, what, who) {
+  const cell = (label, value, x, w) => { p.field(label, '', x, w, 42); p.text(value, x + 8, p.y + 25, `9.5px ${BODY}`); };
+  cell(say('camp.pay.holder'), 'SPORTUNION Fudoshin Karate Do Club Wien', L, 212); cell('IBAN', 'AT81 2011 1843 2757 9400', L + 212, 136); cell(say('camp.pay.ref'), what + ' ·', L + 348, full - 348);
+  fit(p, who, L + 356, full - 358, p.y + 37, 9.5); p.y += 47;
+}
+
 // d: the form's fields by name; without it the form stays empty
 export async function member(d) {
   const { logo, person, note } = await start(d), t = translations.de, a = sheet(logo, 1, 2, note), filled = !!d; d = d || {};
@@ -103,6 +110,7 @@ export async function member(d) {
   b.heading('Gesundheit'); b.field(say('member.form.health.label'), d.gesundheit, L, full, 76); b.y += 84; b.agree(say('camp.form.healthok'), d['einwilligung-gesundheitsdaten'], 8.5);
   photos(b, d, filled, 'member.form.photo.doc');
   b.heading(say('member.form.privacy.title')); b.para(say('member.form.privacy')); b.y += 4;
+  b.heading(say('member.pay.title')); b.para(say('member.pay.intro')); b.y += 5; account(b, 'Mitgliedschaft', person || say('member.pay.name')); b.para(`${say('member.pay.fee')}: ${say('member.pay.amount')}`);
   b.heading('Unterschrift'); b.para(say('camp.form.correct')); b.y += 8;
   b.field('Ort, Datum', '', L, half * .72, 66); b.field('Unterschrift (bei Minderjährigen: erziehungsberechtigte Person)', '', L + half * .72 + GAP, full - half * .72 - GAP, 66); b.y += 74; b.para(say('member.form.back'));
   return finish([a, b], 'Fudoshin_Anmeldung', person);
@@ -126,9 +134,7 @@ export async function camp(d) {
   a.field(say('camp.form.health.label'), d.gesundheit, L, full, 58); a.y += 66;
   a.agree(say('camp.form.healthok'), d['einwilligung-gesundheitsdaten'], 8);
   a.y -= 6; a.heading(say('camp.pay.title')); a.para(say('camp.pay.intro'), 8.5); a.y += 5;
-  a.field(say('camp.pay.holder'), '', L, 212, 42); a.text('SPORTUNION Fudoshin Karate Do Club Wien', L + 8, a.y + 25, `9.5px ${BODY}`);
-  a.field('IBAN', '', L + 212, 136, 42); a.text('AT81 2011 1843 2757 9400', L + 220, a.y + 25, `9.5px ${BODY}`);
-  a.field(say('camp.pay.ref'), '', L + 348, full - 348, 42); a.text('Sommercamp 2027 ·', L + 356, a.y + 25, `9.5px ${BODY}`); fit(a, child || say('camp.pay.child'), L + 356, full - 358, a.y + 37, 9.5); a.y += 47;
+  account(a, 'Sommercamp 2027', child || say('camp.pay.child'));
   a.para(say('camp.pay.binding') + ' ' + say('camp.pay.early'), 8.5);
 
   const b = sheet(logo, 2, 2, note);
